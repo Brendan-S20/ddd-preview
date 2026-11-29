@@ -10,7 +10,7 @@
       if (e.key === "Escape" && nav.classList.contains("open")) { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); btn.focus(); }
     });
   }
-  var bar = document.querySelector(".action-bar:not(.call-only)"), forms = document.querySelectorAll(".form-card");
+  var bar = document.querySelector(".action-bar"), forms = document.querySelectorAll(".form-card");
   if (!bar || !forms.length || !("IntersectionObserver" in window)) return;
   var showing = new Set();
   var io = new IntersectionObserver(function (entries) {
