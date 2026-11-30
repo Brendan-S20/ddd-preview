@@ -1,4 +1,4 @@
-/* Detroit Doo Disposal preview. Source file: edit here (scripts/styles.css); build.py copies it into the site.
+/* Detroit Doo Disposal site styles. Source file: edit here (scripts/styles.css); build.py copies it into the site.
    Fonts are self-hosted under the SIL Open Font Licence (assets/fonts/OFL-*.txt). Icons: Lucide, ISC (scripts/icons.py). */
 @font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage-800.woff2) format("woff2");font-weight:800;font-display:swap}
@@ -478,8 +478,8 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
   .side-extra{display:block}
   .clippings .clipping:nth-child(odd){transform:rotate(-.4deg)}
 }
-/* compact header menu up to 1100px (push 3: the full nav crowds at 1024-1100) */
-@media (max-width:1100px){
+/* compact header menu up to 1159px (push 4: the full nav needs 1048px of row, so it starts at 1160) */
+@media (max-width:1159px){
   header.site .wrap{flex-wrap:wrap;column-gap:12px}
   .menu-btn{display:inline-flex;align-items:center}
   nav.main{display:none;order:5;width:100%;flex-direction:column;padding-bottom:12px}
@@ -1159,8 +1159,8 @@ header.site{background:linear-gradient(90deg,#FFFFFF 0 45%,#D6EEFC 100%);border-
 .head-phone{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font:700 1.1875rem/1 var(--f-label);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
 .head-phone .icon{width:20px;height:20px;color:var(--blue)}
 .head-phone:hover{text-decoration:underline}
-@media (max-width:1240px) and (min-width:1101px){.head-phone span{display:none}}
-@media (max-width:1100px){.head-phone{order:2}.head-phone span{display:none}.head-phone{min-width:44px;justify-content:center}}
+@media (max-width:1279px) and (min-width:1160px){.head-phone span{display:none}}
+@media (max-width:1159px){.head-phone{order:2}.head-phone span{display:none}.head-phone{min-width:44px;justify-content:center}}
 
 /* hero art */
 .hero-art-split{align-items:center}
@@ -1199,13 +1199,14 @@ header.site{background:linear-gradient(90deg,#FFFFFF 0 45%,#D6EEFC 100%);border-
 .form-note{font-size:var(--t-small);margin-top:12px;color:var(--ink-muted)}
 .bg-deep .form-note{color:var(--on-navy)}
 /* iframe height follows the card's own width (form heights measured Nov 29: 330→2365, 400→2286, 480→2250, 560→2198, 640→1834, 800→1731) */
-@container (min-width:330px){.form-card iframe{height:2370px}}
-@container (min-width:400px){.form-card iframe{height:2290px}}
-@container (min-width:480px){.form-card iframe{height:2255px}}
-@container (min-width:520px){.form-card iframe{height:2230px}}
-@container (min-width:560px){.form-card iframe{height:2205px}}
-@container (min-width:640px){.form-card iframe{height:1840px}}
-@container (min-width:800px){.form-card iframe{height:1740px}}
+/* push 4 (Rigel): steps sit 0.5px early because the frame's own width rounds to whole pixels */
+@container (min-width:329.5px){.form-card iframe{height:2370px}}
+@container (min-width:399.5px){.form-card iframe{height:2290px}}
+@container (min-width:479.5px){.form-card iframe{height:2255px}}
+@container (min-width:519.5px){.form-card iframe{height:2230px}}
+@container (min-width:559.5px){.form-card iframe{height:2205px}}
+@container (min-width:639.5px){.form-card iframe{height:1840px}}
+@container (min-width:799.5px){.form-card iframe{height:1740px}}
 @media (min-width:1024px){
   .form-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px}
   .form-side{position:sticky;top:110px}
@@ -1235,16 +1236,21 @@ footer.site .cols{grid-template-columns:1fr 1fr;padding-top:40px}
   body.has-bar,body.no-bar{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .action-bar,.has-bar .action-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;align-items:center;
     background:var(--surface);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));min-height:64px;transition:transform .2s}
-  .action-bar>*{flex:1 1 0;min-height:48px}
-  .action-bar .btn{padding:0 10px;font-size:1rem}
-  .bar-call{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--blue);font-weight:600;border:2px solid var(--line-strong);border-radius:999px;text-decoration:none}
+  /* push 4 (Rigel): two truly equal halves, same box model and height */
+  .action-bar>a.bar-call,.action-bar>a.btn{flex:1 1 0;min-width:0;box-sizing:border-box;height:48px;min-height:48px;padding:0 10px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font:600 1rem/1.2 var(--f-body);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+  .action-bar>a.btn{border-width:2px}
+  .bar-call{color:var(--blue);border:2px solid var(--line-strong);background:var(--surface)}
+  .bar-short{display:none}
   .bar-call .icon{width:20px;height:20px}
   .action-bar.is-hidden{transform:translateY(110%)}
   .has-bar footer.site,.no-bar footer.site{box-shadow:none}
   .form-card{margin:0 -8px}
 }
 @media (min-width:761px){.action-bar{display:none !important}}
-@media (max-width:1100px){header.site .brand{flex:1 1 0;min-width:0}.head-phone{order:2}.menu-btn{order:3}}
+@media (max-width:374px){.action-bar .bar-long{display:none}.action-bar .bar-short{display:inline}}
+@media (max-width:1159px){header.site .brand{flex:1 1 0;min-width:0}.head-phone{order:2}.menu-btn{order:3}}
 @media (max-width:400px){header.site .wordmark{font-size:.95rem}header.site .wrap{column-gap:8px}.menu-btn{padding:0 14px}}
 .nf .btn-row{margin-bottom:40px}
 .nf-links{list-style:none;padding:0;margin:8px 0 0}
@@ -1274,9 +1280,21 @@ footer.site .cols{grid-template-columns:1fr 1fr;padding-top:40px}
 @media (min-width:900px){.card-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .copy-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
 .copy-card h2{font-size:1.375rem}
-.card-art{display:block;width:100%;height:auto;max-height:200px;object-fit:contain;margin-bottom:16px}
-.card-art-img{border-radius:16px;object-fit:cover}
+/* push 4 (B5): the cap sits on the picture, not the figure, so the drawing can't run under the heading */
+.service-card .card-art{display:block;margin:0 0 16px;max-height:none}
+.service-card .card-art>img,.service-card .card-art>svg{display:block;width:100%;height:auto;max-height:200px;object-fit:contain}
+.service-card .card-art-img>img{border-radius:16px}
 .art-steps{list-style:none;padding-left:0;counter-reset:st}
 .art-steps li{display:flex;gap:16px;align-items:center;margin-bottom:16px}
 .art-steps .step-art{flex:0 0 96px;width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--surface);box-shadow:var(--card-shadow)}
 .faq-art{max-width:320px;margin:16px 0 24px}
+
+/* push 4 (N9): header items never wrap; the slogan hides up to 380px */
+nav.main a,.header-cta,.head-phone,header.site .wordmark{white-space:nowrap}
+header.site .wordmark small{white-space:nowrap}
+@media (max-width:380px){header.site .wordmark small{display:none}}
+/* push 4 (Rigel): the tag hole reads as a stray dot on phones */
+@media (max-width:719px){.tag-hole{display:none}.tags .tag{padding-top:20px}}
+/* push 4 (Rigel): yard diagram labels stay at least 12px on phones (the drawing is 1000 units wide) */
+@media (max-width:719px){svg.art.wide{overflow:visible}svg.art.wide text{font-size:30px;paint-order:stroke;stroke:#fff;stroke-width:8px;stroke-linejoin:round}}
+@media (max-width:479px){svg.art.wide text{font-size:40px}}

@@ -1,4 +1,4 @@
-// Detroit Doo Disposal preview: mobile menu, and the sticky quote bar steps aside while a quote form is on screen.
+// Detroit Doo Disposal site: mobile menu, and the sticky quote bar steps aside while a quote form is on screen.
 (function () {
   var btn = document.querySelector(".menu-btn"), nav = document.getElementById("main-nav");
   if (btn && nav) {
