@@ -1,12 +1,10 @@
-/* Detroit Doo Disposal site styles. Source file: edit here (scripts/styles.css); build.py copies it into the site.
-   Fonts are self-hosted under the SIL Open Font Licence (assets/fonts/OFL-*.txt). Icons: Lucide, ISC (scripts/icons.py). */
+/* Fonts: SIL Open Font Licence (assets/fonts/OFL-*.txt). Icons: Lucide, ISC. */
 @font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage-800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(assets/fonts/sourcesans3-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(assets/fonts/sourcesans3-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(assets/fonts/sourcesans3-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Barlow Condensed";src:url(assets/fonts/barlowcond-700.woff2) format("woff2");font-weight:700;font-display:swap}
-
 :root{
   --paper:#FBF8F2;--white:#fff;--sand:#F1EAD9;--lawn:#E7F0DC;--ink:#13233A;--ink-2:#4A5568;--line:#E2D9C6;
   --blue:#0A5AA6;--navy:#0B2545;--navy-2:#123A66;--on-navy:#C9D6E8;--sky:#BFD3EA;--green:#2F6B10;--leaf:#6BBF2A;
@@ -48,8 +46,6 @@ sup.dg{font-size:.7em;line-height:0;color:var(--ink-2);margin-left:1px;font-weig
 .bg-navy sup.dg,footer.site sup.dg,.door-shared sup.dg,.path-com sup.dg{color:var(--on-navy)}
 .label{font:700 .9375rem/1.3 var(--f-label);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px;color:var(--ink-2)}
 .lead{font-size:var(--t-lead);line-height:1.5;max-width:60ch}
-
-/* ---------- frame ---------- */
 .wrap{width:100%;max-width:calc(1200px + var(--pad) * 2);margin:0 auto;padding:0 var(--pad)}
 .s{position:relative}
 .s-open{padding:128px 0}
@@ -77,13 +73,10 @@ sup.dg{font-size:.7em;line-height:0;color:var(--ink-2);margin-left:1px;font-weig
 .head .lead{margin:0}
 .after{margin:32px 0 0}
 .measure>.head{margin-bottom:32px}
-
 .ribbon{background:var(--ribbon);color:var(--ribbon-ink);font-size:var(--t-small);line-height:1.4;text-align:left;padding:8px var(--pad)}
 .skip{position:absolute;left:8px;top:-80px;background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;z-index:50}
 .skip:focus{top:8px}
 #main:focus{outline:none}
-
-/* ---------- header ---------- */
 header.site{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;gap:16px;min-height:72px}
 .brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;min-height:48px;margin-right:auto;min-width:0}
@@ -95,8 +88,6 @@ nav.main a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:
 nav.main a:hover{border-bottom-color:var(--line)}
 nav.main a[aria-current]{border-bottom-color:var(--blue);color:var(--blue)}
 .menu-btn{display:none;min-height:44px;padding:0 20px;border:2px solid var(--navy);background:transparent;color:var(--navy);border-radius:999px;font:600 1.0625rem var(--f-body);cursor:pointer}
-
-/* ---------- buttons and links ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:999px;font:600 1.0625rem/1.2 var(--f-body);text-align:center;text-decoration:none;transition:background-color .15s,transform .15s}
 .btn:hover{text-decoration:none}
 .btn-primary,.bg-navy .btn-primary{background:var(--amber);color:var(--navy)}
@@ -107,8 +98,6 @@ nav.main a[aria-current]{border-bottom-color:var(--blue);color:var(--blue)}
 .text-link{display:inline-block;padding:8px 0;min-height:44px;font-weight:600}
 .tel{white-space:nowrap}
 .more{display:block;font-weight:600;margin-top:auto}
-
-/* ---------- icons ---------- */
 .tile{display:inline-grid;place-items:center;flex:none;width:48px;height:48px;border-radius:12px;background:var(--lawn);color:var(--blue)}
 .tile svg{width:24px;height:24px}
 .bg-lawn .tile{background:var(--white)}
@@ -120,8 +109,6 @@ nav.main a[aria-current]{border-bottom-color:var(--blue);color:var(--blue)}
 .checks li{display:flex;gap:12px;margin-bottom:12px}
 .checks-2{columns:2 280px;column-gap:48px}
 .checks-2 li{break-inside:avoid}
-
-/* ---------- photo crops of the one 480x640 file; never wider than the source ---------- */
 .crop{display:block;position:relative}
 .crop-a{max-width:440px;width:100%}
 .crop-a img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 50%;border-radius:20px}
@@ -139,8 +126,6 @@ nav.main a[aria-current]{border-bottom-color:var(--blue);color:var(--blue)}
 .crop-d img{position:absolute;width:480%;max-width:none;left:-142%;top:-108%}
 .face-row{display:flex;align-items:center;gap:16px}
 .face-row p{margin:0}
-
-/* ---------- P1 home hero, P5 fact strip, P6 paths ---------- */
 .home-hero .lead{max-width:38ch}
 .home-hero{overflow:hidden}
 .eyebrow{font:700 .9375rem/1.3 var(--f-label);text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin-bottom:16px}
@@ -157,16 +142,12 @@ nav.main a[aria-current]{border-bottom-color:var(--blue);color:var(--blue)}
 .path-res .more{color:var(--blue)}
 .path-com{background:var(--navy-2);color:var(--white)}
 .path-com .more{color:var(--sky)}
-
-/* ---------- P7 visit timeline ---------- */
 .numeral{font:700 3rem/1 var(--f-label);color:var(--blue)}
 .visit-line{display:grid;gap:32px;margin:0}
 .visit-line li{display:grid;grid-template-columns:48px 1fr;column-gap:16px;align-content:start}
 .visit-line .numeral{grid-row:1/4;text-align:center}
 .visit-line .tile{margin-bottom:12px}
 .visit-line h3,.visit-line p{grid-column:2;margin-bottom:8px}
-
-/* ---------- P8 frequency ladder ---------- */
 .ladder{margin:0;border-top:1px solid var(--line)}
 .ladder li{position:relative;display:grid;gap:8px 24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);margin:0}
 .rung-name{font:700 1.1875rem/1.3 var(--f-label);text-transform:uppercase;letter-spacing:.06em}
@@ -182,8 +163,6 @@ nav.main a[aria-current]{border-bottom-color:var(--blue);color:var(--blue)}
 .often li{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px}
 .often strong{display:block;line-height:1.3}
 .often span{display:block;font:700 1.0625rem/1.3 var(--f-label);text-transform:uppercase;letter-spacing:.04em;color:var(--blue);margin-top:8px}
-
-/* ---------- P9 quote formula, raised cards ---------- */
 .raised{background:var(--white);border-radius:16px;box-shadow:var(--shadow)}
 .quote-card,.service-card{padding:32px}
 .formula{margin:0}
@@ -191,8 +170,6 @@ nav.main a[aria-current]{border-bottom-color:var(--blue);color:var(--blue)}
 .formula li .tile{grid-column:2}
 .plus{grid-column:1;grid-row:1;font:700 1.75rem/1 var(--f-label);color:var(--blue)}
 .formula-sum{font:700 1.625rem/1.2 var(--f-head);color:var(--ink);border-top:2px solid var(--line);padding-top:16px;margin:16px 0 0}
-
-/* ---------- quotes, reviews ---------- */
 .quote{margin:0;border-left:4px solid var(--blue);padding:4px 0 4px 24px}
 .quote blockquote{margin:0}
 .quote blockquote p{margin:0 0 12px}
@@ -200,8 +177,6 @@ nav.main a[aria-current]{border-bottom-color:var(--blue);color:var(--blue)}
 .quote-big blockquote p{font:700 var(--t-quote)/1.25 var(--f-head);letter-spacing:-.01em}
 .quote-stack{display:grid;gap:32px}
 .unverified{font-size:var(--t-small);color:var(--ink-2);margin:32px 0 0}
-
-/* ---------- P11 press, P12 city finder, chips ---------- */
 .press{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
 .press li{border-bottom:1px solid var(--line)}
 .press li a{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:10px 0;text-decoration:none}
@@ -216,8 +191,6 @@ a.chip:hover{transform:translateY(-2px)}
 .finder-group h3{margin-bottom:12px}
 .legend{display:flex;align-items:center;gap:10px;font-size:var(--t-small);color:var(--ink-2);margin:0}
 .swatch{width:28px;height:16px;border-radius:999px;background:var(--green);flex:none}
-
-/* ---------- P13 FAQ ---------- */
 details{border-bottom:1px solid var(--line)}
 summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:14px 0;cursor:pointer;font-weight:600;list-style:none;line-height:1.4}
 summary::-webkit-details-marker{display:none}
@@ -227,8 +200,6 @@ details p{margin:0 0 20px}
 .faq-2{display:grid;gap:0 48px;align-items:start}
 .ruled .wrap{border-top:0}
 .ruled{border-top:1px solid var(--line)}
-
-/* ---------- P15 panels, residential extras ---------- */
 .panel{background:var(--lawn);border-radius:16px;padding:32px}
 .panel .checks{margin-bottom:0}
 .panel-foot{color:var(--ink-2);margin:16px 0 0;border-top:1px solid #C9D8BC;padding-top:16px;max-width:none}
@@ -237,8 +208,6 @@ details p{margin:0 0 20px}
 .occasions li{display:flex;align-items:center;gap:16px;font-weight:600;line-height:1.35}
 .visit-list li{display:flex;gap:12px}
 .visit-list p{margin:0 0 8px}
-
-/* ---------- P14 closing CTA, yard sign ---------- */
 .closing-grid{display:grid;gap:64px;padding-top:96px;padding-bottom:96px;align-items:center}
 .closing-text{text-align:center}
 .closing-text p{margin-left:auto;margin-right:auto;color:var(--on-navy);max-width:48ch}
@@ -255,8 +224,6 @@ details p{margin:0 0 20px}
 .sign-logo img{width:80px}
 .stake{position:absolute;bottom:0;width:3px;height:40px;background:#8C9BB3;left:30%}
 .stake+.stake{left:70%}
-
-/* ---------- footer, action bar ---------- */
 footer.site{background:var(--navy);color:var(--white)}
 footer.site .cols{display:grid;gap:32px var(--gap);padding-top:64px;padding-bottom:32px}
 footer.site .cols>*{min-width:0}
@@ -272,8 +239,6 @@ footer.site a.foot-phone{display:inline-flex;align-items:center;min-height:44px;
 footer.site .foot-note p{max-width:80ch;margin-bottom:8px}
 .foot-note .site-note{color:var(--on-navy)}
 .action-bar{display:none}
-
-/* ---------- P4 page hero, breadcrumbs ---------- */
 .crumbs ol{display:flex;flex-wrap:wrap;align-items:center;margin:-12px 0 16px;font-size:var(--t-small)}
 .crumbs li{display:flex;align-items:center;min-width:0}
 .crumbs li+li::before{content:"/";margin:0 8px;color:var(--ink-2)}
@@ -281,8 +246,6 @@ footer.site .foot-note p{max-width:80ch;margin-bottom:8px}
 .crumbs a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 .page-hero .lead{margin-bottom:0}
 .page-hero+.s-std.bg-paper{padding-top:0}
-
-/* ---------- P3, P16, P17 commercial ---------- */
 .dark-hero .lead{color:var(--on-navy)}
 .who-h{color:var(--leaf)}
 .who li{display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--navy-2);margin:0}
@@ -301,8 +264,6 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
 .stack-blocks{display:grid;gap:32px}
 .after-visit .split{align-items:start}
 .after-visit .crop-c{max-width:240px;justify-self:start}
-
-/* ---------- About ---------- */
 .dated{border-left:4px solid var(--blue);margin:0 0 0 8px;padding:0}
 .dated li{position:relative;padding:0 0 32px 32px}
 .dated li:last-child{padding-bottom:0}
@@ -317,8 +278,6 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
 .values li{padding:24px 0;border-bottom:1px solid var(--line)}
 .values p{margin:0}
 .three-quotes{display:grid;gap:32px var(--gap);align-items:start}
-
-/* ---------- Areas ---------- */
 .map-note{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;background:var(--lawn);border-radius:16px;padding:24px;margin-top:32px}
 .map-note p{margin:0}
 .map-note .btn{grid-column:1/-1;justify-self:start}
@@ -335,8 +294,6 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
 .city-rows a strong{display:block;color:var(--blue)}
 .city-rows svg{color:var(--blue);transition:transform .15s}
 .city-rows a:hover svg{transform:translateX(3px)}
-
-/* ---------- FAQ page ---------- */
 .faq-index{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
 .faq-index a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid var(--blue);border-radius:999px;font-weight:600;text-decoration:none;background:var(--white)}
 .still{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px}
@@ -344,8 +301,6 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
 .faq-group+.faq-group{margin-top:64px}
 .faq-card{background:var(--white);border-radius:16px;border:1px solid var(--line);padding:0 24px}
 .faq-card details:last-child{border-bottom:0}
-
-/* ---------- Book ---------- */
 .book-layout{display:grid;gap:32px var(--gap)}
 .book-layout>*{min-width:0}
 .next-steps li{display:flex;gap:16px;align-items:center;margin-bottom:12px;line-height:1.4}
@@ -358,8 +313,6 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
 .form-frame{padding:8px}
 .form-frame iframe{display:block;width:100%;height:1760px;border:0;border-radius:10px}
 .form-note{margin-top:16px}
-
-/* ---------- Mentions, blog, articles ---------- */
 .clippings{display:grid;gap:32px;margin:0}
 .clippings .clipping,article.clipping{background:var(--white);border-top:6px solid var(--blue);border-radius:0 0 16px 16px;padding:28px 32px}
 .clippings h3{font-weight:800;font-size:1.75rem;margin-bottom:4px}
@@ -394,8 +347,6 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
 .source{background:var(--sand);border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:16px 20px;margin-top:32px;font-size:1rem}
 .terms-note{margin:0 0 32px}
 .terms-foot{margin-top:32px}
-
-/* ---------- city pages ---------- */
 .service-card h2{margin:4px 0 20px}
 .service-card .tile{margin-bottom:16px}
 .service-card .label{margin:0}
@@ -428,8 +379,6 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
 .ladder-card .ladder{margin-top:24px}
 .starts{display:grid;gap:16px var(--gap);margin:0}
 .starts li{display:flex;gap:16px;align-items:center;font-weight:600;line-height:1.35}
-
-/* ---------- responsive ---------- */
 @media (min-width:720px){
   .fact-strip{grid-template-columns:repeat(4,1fr)}
   .ladder li{grid-template-columns:150px 176px 1fr}
@@ -478,7 +427,6 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
   .side-extra{display:block}
   .clippings .clipping:nth-child(odd){transform:rotate(-.4deg)}
 }
-/* compact header menu up to 1159px (push 4: the full nav needs 1048px of row, so it starts at 1160) */
 @media (max-width:1159px){
   header.site .wrap{flex-wrap:wrap;column-gap:12px}
   .menu-btn{display:inline-flex;align-items:center}
@@ -490,7 +438,6 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
 @media (max-width:1023px){
   .photo-a{justify-self:start}
   .crop-c,.after-visit .crop-c{justify-self:start}
-  /* very short screens: keep the sticky header from covering the page when the menu is open */
   header.site{max-height:100vh;overflow-y:auto}
 }
 @media (max-width:719px){
@@ -539,12 +486,9 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
   .path:hover,.post-card:hover,a.chip:hover,.city-rows a:hover svg{transform:none}
   .clippings .clipping:nth-child(odd){transform:none}
 }
-
-/* ================= personality pass (Nov 27 evening): logo as the brand, sign hero, tags, walk, routes ================= */
 .brand img{width:48px}
 .logo-disc{display:inline-grid;place-items:center;flex:none;background:#fff;border-radius:50%;padding:16px;box-shadow:0 10px 30px -12px rgba(11,37,69,.45)}
 .logo-disc img{width:100%;height:auto}
-/* home sign hero */
 .home-sign{padding-top:56px;padding-bottom:72px}
 .home-sign .wrap{position:relative;padding-bottom:40px}
 .home-sign .stake{left:calc(var(--pad) + 30%)}
@@ -560,13 +504,11 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
 .text-link.on-blue,.sign-band a.tel{color:#fff}
 .sign-band sup.dg{color:#E6EEF8}
 .sign-band :focus-visible{outline-color:var(--amber)}
-/* quit list */
 .quit{max-width:780px}
 .quit h2{margin-bottom:28px}
 .quit-list li{font:700 clamp(1.5rem,1.15rem + 1.5vw,2.25rem)/1.2 var(--f-head);letter-spacing:-.01em;padding:18px 0;border-bottom:1px solid var(--line);margin:0}
 .quit-list s{text-decoration:none;background:linear-gradient(var(--leaf),var(--leaf)) 0 58%/100% .16em no-repeat;padding:0 2px}
 .quit-p{margin-top:28px;font:700 1.25rem/1.4 var(--f-label);text-transform:uppercase;letter-spacing:.04em;color:var(--green)}
-/* snow band */
 .snow{padding-top:88px}
 .snow-line{position:absolute;top:0;left:0;right:0;height:14px;background:radial-gradient(circle at 12px -2px,#fff 11px,transparent 12px) 0 0/24px 14px repeat-x}
 .snow-grid{display:grid;gap:24px;align-items:center}
@@ -575,17 +517,14 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
 .snow-narrow{padding:80px 0 56px}
 .snow-narrow .snow-grid{max-width:720px;text-align:center;justify-items:center}
 .snow-narrow p{font:700 1.5rem/1.35 var(--f-head);color:var(--ink)}
-/* meet devin chips */
 .clip-chips{display:flex;flex-wrap:wrap;gap:12px;margin:0}
 .clip-chip{display:flex;flex-direction:column;background:var(--sand);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink);border-left:4px solid var(--blue)}
 .clip-chip .press-name{font-weight:600}
 .clip-chip .label{margin:2px 0 0}
-/* residential photo hero with logo sticker */
 .res-hero-sec{padding-top:48px;padding-bottom:96px}
 .sticker-photo{position:relative;margin:0;max-width:440px}
 .logo-sticker{position:absolute;width:132px;right:-28px;bottom:-28px;padding:12px}
 .formula-line{margin-top:24px;font:700 1.0625rem/1.4 var(--f-label);text-transform:uppercase;letter-spacing:.04em;color:var(--blue)}
-/* schedule tags */
 .tags{display:grid;gap:16px;margin:0}
 .tag{position:relative;background:var(--white);border:1px solid var(--line);border-radius:14px 14px 18px 18px;padding:40px 22px 22px;margin:0}
 .tag-hole{position:absolute;top:14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--sand);border:2px solid var(--line)}
@@ -597,7 +536,6 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
 .bg-lawn-card{background:var(--lawn);border-radius:16px;padding:28px}
 .bg-lawn-card .tile{background:var(--white)}
 .occasions li{display:flex;gap:12px;align-items:center;margin-bottom:12px}
-/* commercial */
 .com-hero{max-width:860px}
 .logo-card{display:inline-block;width:144px;background:#fff;border-radius:16px;padding:12px;margin-bottom:28px}
 .logo-card img{width:100%}
@@ -631,12 +569,10 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
 .biz-card a.tel{color:var(--navy)}
 .closing-card .closing-text{text-align:left}
 .closing-card .closing-text p{margin-left:0}
-/* yard sign + footer logo bigger */
 .sign-logo{width:120px;height:120px}
 .sign-logo img{width:104px}
 .logo-tile{padding:14px}
 .logo-tile img{width:144px}
-/* cities */
 .card-logo{display:block;width:96px;margin:0 auto 16px}
 .card-logo img{width:100%}
 .local-line{display:flex;gap:12px;align-items:flex-start;max-width:720px;margin:0 0 40px;font:700 clamp(1.375rem,1.15rem + 1vw,1.875rem)/1.3 var(--f-head);letter-spacing:-.01em;color:var(--ink)}
@@ -693,8 +629,6 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
 }
 .bg-lawn-card .occasions{display:block;grid-template-columns:none}
 .walk-photo{width:100%;max-width:340px}
-
-/* ---------- Fill pass (Nov 27 2026): follow lines, step rails, fuller cards ---------- */
 .quit-list .quit-follow{display:block;font:400 1.125rem/1.5 var(--f-body);letter-spacing:0;color:var(--ink-2);margin-top:6px}
 .quit .after{margin:8px 0 0}
 .steps-row{display:grid;gap:24px var(--gap);margin:28px 0 32px;padding:0;list-style:none}
@@ -717,14 +651,11 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
   .steps-row li::before{top:0}
   .steps-row li:not(:last-child)::after{left:19px;top:8px;bottom:auto;right:calc(-1 * var(--gap));width:auto;height:3px}
 }
-
-/* Fill pass 2 (Nov 27 evening): follow lines under the winter band, the commercial winter strip and the city schedule chips */
 .snow-narrow .snow-more{font:400 1.125rem/1.6 var(--f-body);color:var(--ink);margin:16px auto 0;max-width:60ch}
 .strip-more{margin:12px 0 0 42px;max-width:66ch;color:var(--ink-2)}
 .strip-more .text-link,.often-more .text-link{display:block;width:fit-content;margin-top:4px;padding:8px 0}
 .often-more{margin:20px 0 0;max-width:66ch;color:var(--ink-2)}
 @media (max-width:600px){.strip-more{margin-left:0}}
-/* depth pass: closing call link, city source lines, book page blocks */
 .closing-text .btn-row{justify-content:center;margin-top:8px}
 .src-line{margin:16px 0 0;max-width:60ch}
 .clipping .src-line{border-top:1px solid var(--line);padding-top:12px}
@@ -742,9 +673,6 @@ table.sched{width:100%;max-width:960px;border-collapse:collapse;background:var(-
 .post h2:first-child{margin-top:0}
 .page-hero:has(+ .s-article){padding-bottom:32px}
 .link-row{display:flex;flex-wrap:wrap;gap:0 24px}
-
-/* ---------- Fill pass, round two (Nov 28 2026, Marlowe's ddd-fill-pass.md). Appended to styles.css by build.py ---------- */
-/* drawn art: one stroke weight, logo blue, leaf, navy */
 .art,.spot,.turn,.fork-line,.pin-svg,.dot-strip{overflow:visible}
 .art *,.spot *,.turn *,.fork-line *{vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
 svg .k{stroke:var(--navy);fill:none;stroke-width:2.5px}
@@ -763,8 +691,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 .art-cap{font-size:var(--t-small);color:var(--ink-2);font-style:italic;margin:10px 0 0}
 .art-fig{margin:0}
 .after.link-row{margin-top:8px}
-
-/* split with a drawing (Southgate, Wyandotte) */
 .art-split{display:grid;gap:32px 64px;align-items:center}
 .art-split>*{min-width:0}
 .art-split .art-fig{order:-1}
@@ -776,8 +702,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
   .art-split.art-left{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
   .art-split.art-left .art-fig{order:-1}
 }
-
-/* Southgate: pinned flyer with tear-off tabs */
 .flyer-fig{margin:0;max-width:420px}
 .flyer{position:relative;background:#FFFDF6;border:1px solid var(--line);box-shadow:var(--shadow);padding:44px 28px 0;transform:rotate(-1deg);text-align:center}
 .pin-svg{position:absolute;top:-18px;left:50%;width:34px;margin-left:-17px}
@@ -790,8 +714,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 .tab .nowrap{white-space:nowrap}
 .tabs:hover .tab{color:var(--blue)}
 @media (max-width:719px){.tab:nth-child(n+5){display:none}.flyer-fig{margin:12px auto 0}}
-
-/* Southgate: uneven ledger */
 .ledger{display:grid;gap:24px;margin:24px 0 8px}
 .ledger>div{border-top:4px solid var(--navy);padding-top:16px}
 .ledger-his{border-top-color:var(--leaf)!important}
@@ -800,8 +722,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 .ledger-you li{font-weight:600}
 .ledger-foot{margin:24px 0 0}
 @media (min-width:1024px){.ledger{grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:48px}}
-
-/* two open questions side by side (Southgate) and the three question cards (Dearborn Heights) */
 .qpair,.qcards{display:grid;gap:20px;margin:0}
 .qpair>div,.qcards>div{background:var(--white);border-radius:16px;padding:28px}
 .qpair dt,.qcards dt,.qone dt{font:700 var(--t-h3)/1.25 var(--f-head);margin:0 0 8px;color:var(--navy)}
@@ -810,22 +730,16 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 .qone{margin:32px 0 0;border-left:4px solid var(--leaf);padding:4px 0 4px 20px}
 @media (min-width:720px){.qpair{grid-template-columns:1fr 1fr}}
 @media (min-width:1024px){.qcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-
-/* Taylor: three-word value row */
 .values{display:grid;gap:24px;margin:28px 0 0}
 .values li{margin:0;border-top:3px solid var(--leaf);padding-top:14px}
 .values h3{font:700 clamp(1.75rem,1.4rem + 1.2vw,2.375rem)/1 var(--f-label);letter-spacing:.04em;color:var(--navy);margin:0 0 10px}
 .values p{margin:0;font-size:1rem;line-height:1.5}
 @media (min-width:1024px){.values{grid-template-columns:repeat(3,minmax(0,1fr))}}
-
-/* edge-to-edge drawing bands (Taylor, Belleville) */
 .pano-sec{padding:0 0 96px}
 .pano{margin:0;height:220px;overflow:hidden;border-bottom:1px solid #C9D8BC}
 .pano .art{height:100%;width:100%}
 .pano-cap{margin:8px 0 40px;text-align:right}
 @media (max-width:719px){.pano{height:140px}.pano-sec{padding-bottom:64px}.pano-cap{margin-bottom:28px}}
-
-/* Taylor: before / after */
 .ba{display:grid;gap:20px;margin:24px 0 0}
 .ba>div{border-radius:16px;padding:32px}
 .ba-before{background:var(--sand);color:var(--ink-2)}
@@ -835,8 +749,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 .ba-after .checks{margin:0}
 .ba-foot{margin:24px 0 0}
 @media (min-width:720px){.ba{grid-template-columns:1fr 1fr}}
-
-/* Wyandotte: park map, print proof, fork */
 .map-fig{position:relative}
 .legend{background:#fff;border:1px solid var(--navy);border-radius:8px;padding:12px 16px;margin:-12px 0 0 auto;width:fit-content;max-width:100%;position:relative;font-size:.9375rem}
 .legend li{display:flex;gap:10px;align-items:center;margin:4px 0}
@@ -863,8 +775,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 .fork .link-row{justify-content:center}
 @media (min-width:720px){.fork-cards{grid-template-columns:1fr 1fr;gap:32px}}
 @media (max-width:719px){.fork-line{display:none}.fork-card+.fork-card::before{content:"";position:absolute;left:50%;top:-56px;height:56px;border-left:3px dotted var(--navy)}}
-
-/* Allen Park: oversized drawing with overlapping card, directions, pull quote */
 .overlap{position:relative}
 .overlap-art{margin:0}
 .overlap-card{padding:32px;position:relative}
@@ -886,8 +796,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 .pull blockquote p{font:800 clamp(2rem,1.3rem + 3vw,3.25rem)/1.08 var(--f-head);letter-spacing:-.02em;color:var(--navy);max-width:22ch;margin:0 0 20px}
 .pull figcaption{font-style:italic;color:var(--ink-2)}
 .pull-after{margin:24px 0 0;font-size:var(--t-lead)}
-
-/* visit post */
 .vp-check{max-width:820px}
 .vp-check h2{font-size:var(--t-h2)}
 .vp-formula{border-top:1px solid #C9D8BC;padding-top:16px;margin:16px 0 0;max-width:none}
@@ -920,8 +828,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 .who-cols p{margin:0}
 .who-close{font:800 var(--t-h3)/1.3 var(--f-head);text-align:center;margin:56px auto 0;color:var(--navy);max-width:none}
 @media (min-width:720px){.who-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}}
-
-/* Belleville: notepad, timeline, calendar */
 .notepad{background:#FFFDF2;border-radius:6px;box-shadow:var(--shadow);padding:28px 28px 20px 56px;position:relative;
   background-image:repeating-linear-gradient(transparent 0 43px,#D9E4F1 43px 44px);background-position:0 64px;transform:rotate(-.6deg)}
 .notepad::before{content:"";position:absolute;left:36px;top:0;bottom:0;border-left:2px solid #F0B8AE}
@@ -953,8 +859,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 .cal-dot{width:14px;height:14px;border-radius:50%;background:#60B41C}
 .cal li.devin{border:2px solid var(--green)}
 @media (max-width:719px){.cal li{min-height:64px;padding:6px 4px}.cal-tag{font-size:.75rem;overflow-wrap:anywhere}}
-
-/* Brownstown: doors, horizon, stamps */
 .doors{display:grid;gap:20px}
 @media (min-width:720px){.doors{grid-template-columns:1fr 1fr}}
 .horizon-sec{background:linear-gradient(#EAF2FA,var(--paper) 70%);padding-bottom:0!important;overflow:hidden}
@@ -969,8 +873,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 .stamp text.ring-text{fill:#0363A7;font-family:var(--f-label)}
 .stamp figcaption{font-style:italic;font-size:var(--t-small);color:var(--ink-2)}
 .stamps-after{font:700 var(--t-h3)/1.3 var(--f-head);margin:24px 0 0}
-
-/* Dearborn Heights: river ribbon, speech bubble */
 .river-row{display:grid;gap:24px}
 .river-fig{margin:0}
 .river-v{display:none}
@@ -984,8 +886,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 .bubble p{font:800 clamp(1.5rem,1.2rem + 1.2vw,2.125rem)/1.2 var(--f-head);color:var(--navy);margin:0}
 .bubble::before{content:"";position:absolute;left:-18px;top:36px;width:30px;height:30px;background:#fff;border-left:2.5px solid var(--navy);border-bottom:2.5px solid var(--navy);transform:skewY(-30deg) rotate(20deg)}
 @media (max-width:1023px){.bubble{margin-top:32px}.bubble::before{left:40px;top:-17px;transform:rotate(135deg)}}
-
-/* Dearborn: clipping card, comparison table */
 .news-clip{position:relative;background:#fff;border:1px solid var(--line);padding:56px 32px 24px;box-shadow:var(--shadow);transform:rotate(.5deg)}
 .news-clip h3{font:800 1.75rem/1.15 var(--f-head);margin:0 0 4px}
 .byline{font-style:italic;color:var(--ink-2)}
@@ -1004,8 +904,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
   .compare th,.compare td{border:0;padding:4px 0}
   .compare td::before{content:attr(data-l) ": ";font-weight:600;color:var(--navy)}
 }
-
-/* Gibraltar: reeds, ball arc, season row */
 .reed-sec{padding-bottom:0!important}
 .edge-fig{margin:24px 0 0;height:130px;overflow:hidden}
 .edge-fig .art{height:100%;width:100%}
@@ -1022,8 +920,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 .season-after{margin:24px 0 0;font-weight:600}
 @media (min-width:720px){.season-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1024px){.season-row{grid-template-columns:repeat(4,minmax(0,1fr))}}
-
-/* Lincoln Park: oval track, sticky notes */
 .oval-wrap{position:relative}
 .oval-fig{margin:0 0 24px;height:110px;overflow:hidden}
 .oval-fig .art{width:100%;height:220px}
@@ -1042,8 +938,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 .stickies h3{margin:0 0 8px}
 .stickies p{margin:0}
 @media (min-width:720px){.stickies{grid-template-columns:repeat(3,minmax(0,1fr))}}
-
-/* Riverview: yard pair, contrast list, thaw */
 .yards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin:24px 0 32px}
 .yards figure{margin:0}
 .yards figcaption{font:700 1rem/1.3 var(--f-label);text-transform:uppercase;letter-spacing:.05em;margin-top:8px;color:var(--navy)}
@@ -1055,8 +949,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 .thaw-sec{padding-bottom:0!important}
 .thaw{max-width:760px}
 .thaw p:first-of-type{font:700 var(--t-quote)/1.3 var(--f-head);color:var(--navy)}
-
-/* Trenton: months, boardwalk, work cards, lanes */
 .months{display:grid;gap:20px}
 .month{background:#FFF4D6;border-radius:16px;padding:28px}
 .month-cold{background:#E6EFF8}
@@ -1080,8 +972,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 .lane li::before{content:counter(lane);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 1rem/1 var(--f-label)}
 .lane li:last-child{padding-bottom:0}
 @media (min-width:720px){.lanes{grid-template-columns:1fr 1fr}}
-
-/* Woodhaven: gates, collar tags, crew ladder */
 .gates-fig{margin:0 0 32px;max-width:1000px}
 .tags-fig .art{max-width:420px}
 .tag-name{font-size:17px!important}
@@ -1091,8 +981,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 .rung{height:0;border-top:3px dotted var(--navy);position:relative}
 .rung::after{content:"";position:absolute;right:-2px;top:-7px;border:5px solid transparent;border-left:8px solid var(--navy)}
 @media (max-width:719px){.crew li{grid-template-columns:1fr}.rung{width:48px}}
-
-/* Home night yard, residential dot strips */
 .quit-wrap{display:grid;gap:24px}
 .night-art{margin:0;order:-1}
 .night-art .art{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
@@ -1102,9 +990,6 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 .dot-strip .on{fill:#60B41C}
 .dot-strip .off{fill:none;stroke:#6C8BAA;stroke-width:1.5px}
 .dot-cap{margin:16px 0 0}
-
-/* ---------- theme, Nov 29 2026: Marlowe's palette (§1), the old site's patterns redrawn (§2), the customer path (§4) ----------
-   Loaded last. Old token names are remapped so earlier rules pick up the new colors. */
 :root{
   --bg:#F3F8FD;--surface:#FFFFFF;--mist:#E3F0FB;--ink-muted:#44566C;--deep:#003A66;--cloud:#A8D4F2;--cloud-far:#84B8E6;
   --cta:#6CC024;--cta-hover:#58A818;--cta-edge:#2C6A0F;--warm:#E07A2E;--line-strong:#6C8BAA;
@@ -1116,14 +1001,10 @@ svg text{fill:var(--navy);stroke:none;font:700 15px/1 var(--f-label);letter-spac
 body{background:var(--bg)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .bg-deep :focus-visible,footer.site :focus-visible{outline-color:#fff}
-
-/* P1 paw confetti on --bg bands, P1 surface variant behind the form on /contact, P1-dark on the footer */
 .bg-paper{background:var(--bg) url(assets/patterns/p1.svg) 0 0/320px 240px repeat}
 .bg-sand{background:var(--surface)}
 .bg-lawn{background:var(--mist)}
 .book-sec{background:var(--bg) url(assets/patterns/p1-surface.svg) 0 0/320px 240px repeat}
-
-/* P2 cloud sky: one band per page, content always inside a white card, scalloped cloud edges */
 .bg-sky{position:relative;z-index:1;background:#5A9BD8 url(assets/patterns/p2.svg) 0 0/720px 400px repeat}
 .bg-sky::before,.bg-sky::after{content:"";position:absolute;left:0;right:0;height:28px;pointer-events:none;
   background:radial-gradient(circle at 24px 28px,#5A9BD8 27.5px,transparent 28.5px) 0 0/48px 28px repeat-x}
@@ -1132,8 +1013,6 @@ body{background:var(--bg)}
 .sky-card{background:var(--surface);border-radius:20px;box-shadow:var(--card-shadow);padding:clamp(24px,4vw,48px)}
 .sky-card>:last-child{margin-bottom:0}
 .bg-sky .path-res{background:var(--bg);border:1px solid var(--line)}
-
-/* deep band: the one dark band per page (form or CTA) */
 .bg-deep{background:var(--deep);color:#fff}
 .bg-deep h2,.bg-deep h3{color:#fff}
 .bg-deep p{color:var(--on-navy)}
@@ -1145,24 +1024,18 @@ body{background:var(--bg)}
 .cta-grid .btn-row{justify-content:center}
 .cta-list li{display:flex;gap:10px;margin-bottom:8px}
 .bg-deep .tick{color:var(--cta)}
-
-/* buttons: one green, one job */
 .btn-primary,.bg-navy .btn-primary,.bg-deep .btn-primary{background:var(--cta);color:var(--ink);border:2px solid var(--cta-edge);border-bottom-width:5px;padding-bottom:0}
 .btn-primary:hover{background:var(--cta-hover);color:var(--ink)}
 .bg-deep .btn-primary,footer.site .btn-primary{border-color:var(--cta);border-bottom-color:var(--cta-edge)}
 .btn-ghost{border:2px solid var(--line-strong);color:var(--ink);background:var(--surface)}
 .btn-row.center{justify-content:center}
 .text-link.on-deep{color:var(--cloud)}
-
-/* P3 header fade, phone in the header */
 header.site{background:linear-gradient(90deg,#FFFFFF 0 45%,#D6EEFC 100%);border-bottom:1px solid var(--line)}
 .head-phone{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font:700 1.1875rem/1 var(--f-label);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
 .head-phone .icon{width:20px;height:20px;color:var(--blue)}
 .head-phone:hover{text-decoration:underline}
 @media (max-width:1279px) and (min-width:1160px){.head-phone span{display:none}}
 @media (max-width:1159px){.head-phone{order:2}.head-phone span{display:none}.head-phone{min-width:44px;justify-content:center}}
-
-/* hero art */
 .hero-art-split{align-items:center}
 .art-fig{margin:0}
 .art-fig img{width:100%;height:auto;border-radius:20px}
@@ -1186,8 +1059,6 @@ header.site{background:linear-gradient(90deg,#FFFFFF 0 45%,#D6EEFC 100%);border-
 .faq-mid{margin-top:16px}
 .nf-links{display:flex;flex-wrap:wrap;gap:8px 20px}
 .nf-links a{display:inline-flex;min-height:44px;align-items:center}
-
-/* inline form band and the form card (Marlowe §4 form frame spec) */
 .form-grid{display:grid;gap:40px;align-items:start}
 .form-side h2{margin-bottom:12px}
 .form-side .next-rail h3{color:#fff;font-size:1.125rem}
@@ -1198,8 +1069,6 @@ header.site{background:linear-gradient(90deg,#FFFFFF 0 45%,#D6EEFC 100%);border-
 .form-card iframe{display:block;width:100%;height:2400px;border:0}
 .form-note{font-size:var(--t-small);margin-top:12px;color:var(--ink-muted)}
 .bg-deep .form-note{color:var(--on-navy)}
-/* iframe height follows the card's own width (form heights measured Nov 29: 330→2365, 400→2286, 480→2250, 560→2198, 640→1834, 800→1731) */
-/* push 4 (Rigel): steps sit 0.5px early because the frame's own width rounds to whole pixels */
 @container (min-width:329.5px){.form-card iframe{height:2370px}}
 @container (min-width:399.5px){.form-card iframe{height:2290px}}
 @container (min-width:479.5px){.form-card iframe{height:2255px}}
@@ -1214,8 +1083,6 @@ header.site{background:linear-gradient(90deg,#FFFFFF 0 45%,#D6EEFC 100%);border-
 }
 .book-layout .form-card{margin-bottom:8px}
 .book-intro{margin-top:40px}
-
-/* footer: deep with P1-dark, big phone, 4 columns */
 footer.site{background:var(--deep) url(assets/patterns/p1-dark.svg) 0 0/320px 240px repeat;color:#fff}
 footer.site a{color:var(--cloud)}
 footer.site .btn-primary,footer.site a.btn-primary{color:var(--ink)}
@@ -1229,14 +1096,11 @@ footer.site a.foot-phone{font:700 1.75rem/1 var(--f-label);color:#fff}
 footer.site .cols{grid-template-columns:1fr 1fr;padding-top:40px}
 @media (min-width:720px){footer.site .cols{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:1024px){footer.site .foot-top{grid-template-columns:auto minmax(0,1fr) auto}}
-
-/* sticky mobile bar (≤760px): Call in blue, the green quote; hidden while a form is on screen */
 @media (max-width:760px){
   .header-cta{display:none}
   body.has-bar,body.no-bar{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .action-bar,.has-bar .action-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;align-items:center;
     background:var(--surface);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));min-height:64px;transition:transform .2s}
-  /* push 4 (Rigel): two truly equal halves, same box model and height */
   .action-bar>a.bar-call,.action-bar>a.btn{flex:1 1 0;min-width:0;box-sizing:border-box;height:48px;min-height:48px;padding:0 10px;
     display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font:600 1rem/1.2 var(--f-body);
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
@@ -1254,8 +1118,6 @@ footer.site .cols{grid-template-columns:1fr 1fr;padding-top:40px}
 @media (max-width:400px){header.site .wordmark{font-size:.95rem}header.site .wrap{column-gap:8px}.menu-btn{padding:0 14px}}
 .nf .btn-row{margin-bottom:40px}
 .nf-links{list-style:none;padding:0;margin:8px 0 0}
-
-/* push 2: copy-driven pages, mid-page city CTA */
 .copy h2{margin-bottom:16px}
 .copy p+p,.copy p+.checks,.copy .checks+p,.copy p+.chips,.copy .chips+p{margin-top:16px}
 .copy .btn-row{margin-top:24px}
@@ -1268,11 +1130,8 @@ footer.site .cols{grid-template-columns:1fr 1fr;padding-top:40px}
 .mid-cta-text{font:700 1.375rem/1.25 var(--f-head);color:var(--ink);margin:0;max-width:none}
 .mid-cta .btn-row{margin:0}
 .src-line a{color:inherit}
-
-/* push 3 */
 .snow .snow-more{color:var(--ink);opacity:1}
 @media (max-width:374px){header.site .wordmark small{display:none}header.site .wordmark{font-size:.9rem}}
-
 .clipping .label{display:block}
 @media (min-width:1024px){.s-open[data-p="art-hero"],.page-hero{padding-top:56px}}
 @media (max-width:760px){.s-open[data-p="art-hero"]{padding-bottom:96px}}
@@ -1280,7 +1139,6 @@ footer.site .cols{grid-template-columns:1fr 1fr;padding-top:40px}
 @media (min-width:900px){.card-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .copy-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
 .copy-card h2{font-size:1.375rem}
-/* push 4 (B5): the cap sits on the picture, not the figure, so the drawing can't run under the heading */
 .service-card .card-art{display:block;margin:0 0 16px;max-height:none}
 .service-card .card-art>img,.service-card .card-art>svg{display:block;width:100%;height:auto;max-height:200px;object-fit:contain}
 .service-card .card-art-img>img{border-radius:16px}
@@ -1288,19 +1146,13 @@ footer.site .cols{grid-template-columns:1fr 1fr;padding-top:40px}
 .art-steps li{display:flex;gap:16px;align-items:center;margin-bottom:16px}
 .art-steps .step-art{flex:0 0 96px;width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--surface);box-shadow:var(--card-shadow)}
 .faq-art{max-width:320px;margin:16px 0 24px}
-
-/* push 4 (N9): header items never wrap; the slogan hides up to 380px */
 nav.main a,.header-cta,.head-phone,header.site .wordmark{white-space:nowrap}
 header.site .wordmark small{white-space:nowrap}
 @media (max-width:380px){header.site .wordmark small{display:none}}
-/* push 4 (Rigel): the tag hole reads as a stray dot on phones */
 @media (max-width:719px){.tag-hole{display:none}.tags .tag{padding-top:20px}}
-/* push 4 (Rigel): yard diagram labels stay at least 12px on phones (the drawing is 1000 units wide) */
 @media (max-width:719px){svg.art.wide{overflow:visible}svg.art.wide text{font-size:30px;paint-order:stroke;stroke:#fff;stroke-width:8px;stroke-linejoin:round}}
 @media (max-width:479px){svg.art.wide text{font-size:40px}}
-/* push 5 (Rigel): at 374px and under the name wraps so the phone icon never covers it */
 @media (max-width:374px){header.site .wordmark{white-space:normal;line-height:1.1}}
-/* push 5 (Rigel): diagram labels are HTML over the drawing, never under 12px */
 .lab-art{position:relative;container-type:inline-size}
 .lab-art>svg{display:block;width:100%;height:auto;max-height:none}
 .lab-layer{position:absolute;inset:0;pointer-events:none}
