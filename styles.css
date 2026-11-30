@@ -1298,3 +1298,11 @@ header.site .wordmark small{white-space:nowrap}
 /* push 4 (Rigel): yard diagram labels stay at least 12px on phones (the drawing is 1000 units wide) */
 @media (max-width:719px){svg.art.wide{overflow:visible}svg.art.wide text{font-size:30px;paint-order:stroke;stroke:#fff;stroke-width:8px;stroke-linejoin:round}}
 @media (max-width:479px){svg.art.wide text{font-size:40px}}
+/* push 5 (Rigel): at 374px and under the name wraps so the phone icon never covers it */
+@media (max-width:374px){header.site .wordmark{white-space:normal;line-height:1.1}}
+/* push 5 (Rigel): diagram labels are HTML over the drawing, never under 12px */
+.lab-art{position:relative;container-type:inline-size}
+.lab-art>svg{display:block;width:100%;height:auto;max-height:none}
+.lab-layer{position:absolute;inset:0;pointer-events:none}
+.lab-art .lab{position:absolute;white-space:nowrap;color:var(--navy);font:700 max(12px,1.5cqw)/1 var(--f-label);letter-spacing:.06em;
+  text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}
