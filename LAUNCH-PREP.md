@@ -57,7 +57,7 @@ These are new indexable pages that don't exist on the live site: `/in-the-news`,
 
 The 22 preview-only names (`/about`, `/areas`, `/book`, `/commercial`, `/residential`, `/mentions`, `/blog-*`, and short city slugs like `/pooper-scooper-taylor`) also get 301s, so the meta-refresh stubs in `site/` are never served.
 
-**Where the 301s live:** in `vercel.json` at the root of this branch (28 rules). It isn't served, because the output directory is `site/`. Vercel applies these redirects before it serves files, so `/products` gets a real 301 even though `site/products.html` exists. `cleanUrls` serves `about-us.html` at `/about-us`. Both it and `trailingSlash: false` answer the `.html` and trailing-slash variants with a **308**, which is permanent and treated like a 301 by Google. That matches what the live site does with `/about-us/` today.
+**Where the 301s live:** in `vercel.json` at the root of this branch (30 rules). It isn't served, because the output directory is `site/`. Vercel applies these redirects before it serves files, so `/products` gets a real 301 even though `site/products.html` exists. `cleanUrls` serves `about-us.html` at `/about-us`. Both it and `trailingSlash: false` answer the `.html` and trailing-slash variants with a **308**, which is permanent and treated like a 301 by Google. That matches what the live site does with `/about-us/` today.
 
 ## 2. Hosting plan
 
@@ -107,17 +107,26 @@ The 22 preview-only names (`/about`, `/areas`, `/book`, `/commercial`, `/residen
 
 ## 3. Pre-launch check of launch-build 7095939f (Rigel)
 
-**Status: pending.** Rigel was asked at about 2:15 PM ET Dec 2 2026. The verdict will be added here.
+**Rigel PASS on all six items, no blockers**: https://github.com/Brendan-S20/ddd-preview/issues/1#issuecomment-7355532886 (Dec 2 2026, 2:02 PM ET). Scope: `site/` at 7095939f.
 
-What was asked: indexing on (robots meta + robots.txt), canonical tags on `https://www.detroitdoodisposal.com`, the sitemap, the quote form target (`app.houndstack.com/signup/detroit-doo-disposal?embed=1`, loaded, not submitted), phone links, and the redirect coverage in `vercel.json`.
+| # | Item | Result |
+|---|---|---|
+| 1 | Indexing on | PASS. 46 indexable pages carry `index,follow`. noindex appears only on the 26 stubs, `/404` and `/thank-you`. No preview banner or host strings. `robots.txt` is Allow all plus the sitemap. |
+| 2 | Canonicals | PASS. Each page has exactly one canonical, on `https://www.detroitdoodisposal.com/<own clean path>`, and `og:url` matches it. |
+| 3 | Sitemap | PASS. Valid XML with 45 URLs, all on-host. It lists no stubs, no `/thank-you` and no 404s. |
+| 4 | Quote form | PASS. `/contact` and `/pooper-scooper-taylor-mi` embed `app.houndstack.com/signup/detroit-doo-disposal?embed=1`, which renders as "Detroit Doo Disposal". The form was not submitted or typed into. |
+| 5 | Phone links | PASS. Every `tel:` is `+17343017232` and shows as (734) 301-7232. The sticky Call bar works at 390 px; on /contact it hides while the form is on screen, by design. |
+| 6 | Redirects | PASS. All 26 live URLs are covered (21 pages, 5 301s). Every destination is an indexable page. Every stub has a rule. |
 
-Helm's own read of the files (repo files only, nothing rendered):
-- `robots.txt` is `Allow: /` plus a Sitemap line.
-- Pages carry `index,follow`. `/thank-you` and the stubs are noindex.
-- The canonicals are on `www.detroitdoodisposal.com`.
-- `sitemap.xml` has 43 URLs.
-- All 337 `tel:` links are `+17343017232`, which matches the live site.
-- 33 forms embed the detroit-doo-disposal signup.
+Rigel's minor notes and what was done about them:
+- `blog/index.html` is a byte-identical copy of `blog.html` (canonical `/blog`). After Rigel's check, Helm added two 301s to `vercel.json`: `/blog/index.html` and `/blog/index` go to `/blog`. There are now 30 rules; `site/` is unchanged.
+- The `/404` rule will probably never fire. It is harmless and kept.
+- The phone link inside the HoundStack form reads `tel:17343017232` (no `+`). It comes from Detroit Doo's HoundStack settings, which were left alone.
+
+Not verified yet:
+- The redirects were checked by reading `vercel.json`. Nothing was deployed, so they get re-checked in step 9.
+- Only 4 pages were viewed in a browser; the rest were checked by script.
+- Not tested: a quote submission and its delivery to the lead inbox, a real call, and the DNS cutover.
 
 ## 4. What still needs Devin (Brendan decides whether and how to raise it)
 

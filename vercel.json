@@ -11,6 +11,8 @@
     { "source": "/commercial-inquiry", "destination": "/contact#property", "statusCode": 301 },
     { "source": "/start", "destination": "/contact", "statusCode": 301 },
     { "source": "/404", "destination": "/", "statusCode": 301 },
+    { "source": "/blog/index.html", "destination": "/blog", "statusCode": 301 },
+    { "source": "/blog/index", "destination": "/blog", "statusCode": 301 },
 
     { "source": "/about", "destination": "/about-us", "statusCode": 301 },
     { "source": "/areas", "destination": "/service-areas", "statusCode": 301 },
