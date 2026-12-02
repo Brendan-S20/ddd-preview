@@ -125,20 +125,25 @@ The other 13 prompts also began with: "Match the exact illustration style of the
 
 - The paw-confetti and cloud tiles in `assets/patterns/` are SVGs drawn in code for this site (`scripts/pages_extra.py`), after the old site's patterns.
 
-## Sample art, Dec 2 2026 (style directions; sample page only, not used on the site)
+## Sample art, Dec 2 2026 (photo style; sample page only, not used on the site)
 
-Files: `assets/art-samples/`, shown only on `/art-samples` (noindex, not linked, not in the sitemap).
+Files: `assets/art-samples/`, shown only on `/art-samples` (noindex, not linked, not in the sitemap). They replace the earlier A/B/C drawing samples, which were removed from the repo the same day after Brendan passed on all three.
 
-All six are original vector drawings, hand-coded as SVG on Dec 2 2026 by Marlowe (HoundStack Creative Director, running on Claude Opus 5.5 by Anthropic) through a Python generator script (`gen.py`). No image-generation model, no tracing, no reference image, and no stock, clip-art, font or third-party asset was used. Nothing was made "in the style of" any artist, brand or character. The recurring dog (tan mixed breed, brown ears, brown patch over one eye, royal-blue collar, leaf-green tag) is an original character.
-Licence: original work made for Detroit Doo Disposal, cleared for commercial use, no attribution needed. Anthropic's terms assign rights in model output to the customer.
+All six were made with ChatGPT image generation (OpenAI), run through the Codex CLI 0.167.0 (model gpt-5.6-sol calling its built-in image tool) on Dec 2 2026 for this site. No reference image, stock photo, real person or third-party asset was used, and nothing was made "in the style of" any photographer, brand or character. They are AI-made pictures and must never be captioned or presented as real customer, crew or yard photos.
+Licence: made for Detroit Doo Disposal and cleared for commercial use, no attribution needed. OpenAI's terms assign rights in output to the user. Brendan OK'd OpenAI image generation for this brand on Nov 29 2026.
+Processing: PNG straight from the model, resized and saved as WebP with cwebp (quality 72, method 6). No retouching.
 
-| File | Direction | Aspect | Scene |
-|---|---|---|---|
-| `ddd-a-flat-hero-lawn.svg` | A, Flat shapes | 4:3, 1200×900 | The dog lying content on a striped, freshly mowed lawn; white picket fence, tree, sun, tennis ball |
-| `ddd-a-flat-card-your-yard.svg` | A, Flat shapes | 1:1, 960×960 | The same dog sitting in front of a house and fence, inside a round badge |
-| `ddd-b-ink-hero-lawn-640.webp`, `-1200.webp` | B, Ink & print | 4:3, 1200×900 | Same as the A hero. Line wobble and paper grain come from SVG feTurbulence/feDisplacementMap filters; rendered to PNG in headless Chrome, then WebP (cwebp q88) |
-| `ddd-b-ink-card-your-yard-480.webp`, `-960.webp` | B, Ink & print | 1:1, 960×960 | Same as the A card; rendered the same way |
-| `ddd-c-sticker-hero-lawn.svg` | C, Sticker badge | 4:3, 1200×900 | Same as the A hero, on a royal-blue sky with sun rays; the dog has a white die-cut sticker border |
-| `ddd-c-sticker-card-your-yard.svg` | C, Sticker badge | 1:1, 960×960 | Same as the A card, with the sticker-bordered dog in a royal-blue badge |
+Every prompt began with this style string:
 
-The 14 drawings above are unchanged until a direction is picked.
+> Photorealistic candid smartphone photo, as if another dog snapped it on its phone: natural daylight, ordinary phone-camera wide lens, slightly off-center handheld framing with a small tilt, a little phone sharpening and mild noise, real fur, real grass and real materials. Setting: a real Downriver Detroit suburb (Wayne County, Michigan): a modest brick or vinyl-sided ranch or bungalow, a chain-link or wooden privacy fence, a concrete driveway, a mature maple tree, a well-kept green lawn in early autumn. The main dog is the same recurring character: a medium-sized tan mixed-breed dog with brown ears, a brown patch over one eye, a royal-blue collar with a small leaf-green tag, wearing a plain navy work t-shirt. The dogs act like human workers, but the photo is played completely straight, like a real candid snapshot, not staged. Not an illustration, not a cartoon, not 3D render, not CGI. No people, no human faces, no human hands. No text, letters, numbers, logos or brand marks anywhere: clothing, truck, buckets and tools are plain and unbranded. No dog poop visible. Wholesome and quietly funny.
+
+| File | Aspect | Scene prompt (after the style string) |
+|---|---|---|
+| `ddd-photo-hero-1-scooping-640.webp`, `-1200.webp` | 4:3, 640 and 1200 wide | Scene (landscape 4:3): the tan dog standing upright on its hind legs in the middle of a freshly mowed backyard, mid-stride, holding a long-handled metal pooper-scooper rake in one paw and a plain grey lidded bucket in the other, work gloves on, glancing at the camera as if it just noticed it is being photographed. Wide shot showing the fence, the back of the house and the maple. Late-morning light. |
+| `ddd-photo-hero-2-tailgate-640.webp`, `-1200.webp` | 4:3, 640 and 1200 wide | Scene (landscape 4:3): lunch break. Two dogs in plain navy work t-shirts sitting side by side on the open tailgate of a plain white unmarked pickup truck parked in a residential driveway. The tan dog is holding a half-eaten sandwich in its paws; the other dog, a black-and-white border collie mix, pours coffee from a plain steel thermos into a cup. A plain blue cooler sits on the tailgate between them, and a long-handled scooper and a grey bucket lean against the bumper. Houses across the street slightly out of focus. Soft midday light. |
+| `ddd-photo-hero-3-gate-640.webp`, `-1200.webp` | 4:3, 640 and 1200 wide | Scene (landscape 4:3): closer shot. The tan dog, standing upright, wearing work gloves, is closing and latching a wooden backyard gate behind itself with one paw, looking back over its shoulder at the camera with a calm, satisfied, professional expression. A grey lidded bucket and a long-handled scooper rest against the fence beside it. The clean backyard lawn is visible through the gap in the gate. Shallow depth of field, soft afternoon light. |
+| `ddd-photo-card-1-working-480.webp`, `-960.webp` | 1:1, 480 and 960 wide | Scene (square 1:1): the tan dog, standing upright with work gloves on, carefully raking the lawn with a long-handled pooper-scooper in a small fenced backyard, a plain grey bucket beside its feet, concentrating on the job. The back of a small brick ranch house and a chain-link fence behind. Bright, simple composition that still reads at small sizes. |
+| `ddd-photo-card-2-porch-nap-480.webp`, `-960.webp` | 1:1, 480 and 960 wide | Scene (square 1:1): break time. The tan dog napping on the wooden back-porch steps of a small house, head resting on its front paws, work gloves set beside it, a long-handled scooper and a plain grey bucket leaning on the railing, a spotless green backyard lawn in front. Warm late-afternoon light. Bright, simple composition that still reads at small sizes. |
+| `ddd-photo-card-3-visit-note-480.webp`, `-960.webp` | 1:1, 480 and 960 wide | Scene (square 1:1): the tan dog, standing upright at a backyard gate, using a pen to write on a small blank paper card clipped to a clipboard, tongue slightly out in concentration, a plain grey bucket at its feet, a clean lawn behind. The card shows only faint scribble lines, no readable words. Bright, simple composition that still reads at small sizes. |
+
+The 14 drawings above are unchanged until a photo is picked.

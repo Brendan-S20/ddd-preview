@@ -2,7 +2,7 @@
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>Drawing style samples | Detroit Doo Disposal (preview)</title>
+<title>Photo style samples | Detroit Doo Disposal (preview)</title>
 <link rel="icon" type="image/png" sizes="48x48" href="/ddd-preview/assets/favicon-48.png">
 <link rel="stylesheet" href="/ddd-preview/styles.css">
 <style>
@@ -12,57 +12,51 @@
 .as .dir{border-top:2px solid #A8D4F2;padding:36px 0 12px;margin-top:28px}
 .as .dir h2{margin:0 0 .2em}
 .as .dir .why{max-width:760px;margin:.2em 0 1.2em}
-.as .pick{display:inline-block;background:#6CC024;color:#0B2545;font-weight:700;border-radius:999px;padding:2px 12px;font-size:.85em;margin-left:8px;vertical-align:middle}
-.as .row{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:28px;align-items:start}
-.as figure{margin:0}
-.as figcaption{font-size:.9em;color:#3d4f63;margin-top:6px}
+.as .tag{display:inline-block;background:#0060A0;color:#fff;font-weight:700;border-radius:999px;padding:2px 12px;font-size:.8em;margin-right:6px;vertical-align:middle}
+.as .tag.today{background:#3d4f63}
+.as .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,560px));gap:32px 28px;align-items:start}
+.as figure{margin:0;min-width:0}
+.as figcaption{font-size:.9em;color:#3d4f63;margin-top:8px}
+.as figcaption strong{color:#0B2545}
 .as .hero img{width:100%;height:auto;display:block;border-radius:14px}
-.as .cards{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap}
-.as .c160 img{width:160px;height:160px;display:block}
-.as .c320 img{width:320px;max-width:100%;height:auto;display:block}
+.as .card-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.as .card-set h3{margin:0 0 .5em;font-size:1.05em}
+.as .cards{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.as .c160 img{width:160px;height:160px;display:block;border-radius:12px;object-fit:cover}
+.as .c320 img{width:320px;max-width:100%;height:auto;display:block;border-radius:14px}
 .as .note{font-size:.92em;color:#3d4f63;max-width:760px}
-@media (max-width:900px){.as .row{grid-template-columns:1fr}}
+@media (max-width:1100px){.as .card-set{grid-template-columns:1fr}}
+@media (max-width:900px){.as .grid2{grid-template-columns:1fr}}
 </style>
 </head><body>
 <div class="ribbon"><strong>Preview by HoundStack.</strong> This is not the live Detroit Doo Disposal website. Samples only: not linked from the site.</div>
 <main class="as" id="main">
-<p class="eyebrow">Drawing style samples · Dec 2 2026</p>
-<h1>Pick a drawing style</h1>
-<p class="lead intro">Three style directions for the site's cartoon dog. Each one shows the same two scenes: the home page hero (shown at its real size) and the "Your yard" service card (at 160&nbsp;px and 320&nbsp;px). Every direction uses one recurring dog, the site's own character: tan, brown ears, a brown patch over one eye, a royal-blue collar and a leaf-green tag.</p>
-<p class="note">Once a style is picked, the 14 current drawings get redrawn in it. Nothing on the site has changed yet.</p>
+<p class="eyebrow">Photo style samples · Dec 2 2026</p>
+<h1>Pick a photo</h1>
+<p class="lead intro">A new direction: pictures that look real, as if one of the dogs took them on its phone while the crew works or takes a break. The same tan dog shows up in every shot (brown ears, a brown patch over one eye, a royal-blue collar with a leaf-green tag, a plain navy work shirt).</p>
+<p class="note">These are AI-made pictures, not photos of real customers, crew or yards. Nothing on the site has changed yet. Once one is picked, the 14 current drawings get remade in this style.</p>
 
-<section class="dir" id="a">
-<h2>A. Flat shapes</h2>
-<p class="why">No outlines, soft flat shapes in the brand blues and greens, one shade tone for depth. Calm and tidy: a "careful, trustworthy service" look. The quietest of the three; at small sizes the house and fence fade.</p>
-<div class="row">
-<figure class="hero"><img src="/ddd-preview/assets/art-samples/ddd-a-flat-hero-lawn.svg" alt="Style A: the dog lying content on a striped, freshly mowed lawn in front of a white fence" width="1200" height="900"><figcaption>Home hero</figcaption></figure>
-<div class="cards"><figure class="c160"><img src="/ddd-preview/assets/art-samples/ddd-a-flat-card-your-yard.svg" alt="Style A: the dog sitting in front of a house, small" width="160" height="160"><figcaption>Card, 160 px</figcaption></figure><figure class="c320"><img src="/ddd-preview/assets/art-samples/ddd-a-flat-card-your-yard.svg" alt="Style A: the dog sitting in front of a house" width="320" height="320"><figcaption>Card, 320 px</figcaption></figure></div>
+<section class="dir" id="hero">
+<h2>Home page hero</h2>
+<p class="why">Shown at the size the hero uses on a laptop. Today's drawing is first, for comparison.</p>
+<div class="grid2">
+<figure class="hero"><img src="/ddd-preview/assets/art/dog-lawn-chair-640.webp" srcset="/ddd-preview/assets/art/dog-lawn-chair-640.webp 640w, /ddd-preview/assets/art/dog-lawn-chair-1200.webp 1200w" sizes="(min-width:900px) 560px, 92vw" alt="Current drawing: a cartoon golden retriever lounging in a lawn chair" width="1200" height="900"><figcaption><span class="tag today">Today</span> The current drawing</figcaption></figure>
+<figure class="hero" id="h1"><img src="/ddd-preview/assets/art-samples/ddd-photo-hero-1-scooping-640.webp" srcset="/ddd-preview/assets/art-samples/ddd-photo-hero-1-scooping-640.webp 640w, /ddd-preview/assets/art-samples/ddd-photo-hero-1-scooping-1200.webp 1200w" sizes="(min-width:900px) 560px, 92vw" alt="Photo-style picture: a tan dog in a navy work shirt and gloves stands upright on a mowed backyard lawn, holding a scooper and a grey bucket, looking at the camera" width="1200" height="900" loading="lazy"><figcaption><span class="tag">H1</span> <strong>On the job, wide.</strong> Caught mid-yard with the scooper and bucket.</figcaption></figure>
+<figure class="hero" id="h2"><img src="/ddd-preview/assets/art-samples/ddd-photo-hero-2-tailgate-640.webp" srcset="/ddd-preview/assets/art-samples/ddd-photo-hero-2-tailgate-640.webp 640w, /ddd-preview/assets/art-samples/ddd-photo-hero-2-tailgate-1200.webp 1200w" sizes="(min-width:900px) 560px, 92vw" alt="Photo-style picture: two dogs in navy work shirts take lunch on a white pickup's tailgate, one with a sandwich, one pouring coffee from a thermos, a blue cooler between them" width="1200" height="900" loading="lazy"><figcaption><span class="tag">H2</span> <strong>Lunch break.</strong> Two of the crew on the truck tailgate.</figcaption></figure>
+<figure class="hero" id="h3"><img src="/ddd-preview/assets/art-samples/ddd-photo-hero-3-gate-640.webp" srcset="/ddd-preview/assets/art-samples/ddd-photo-hero-3-gate-640.webp 640w, /ddd-preview/assets/art-samples/ddd-photo-hero-3-gate-1200.webp 1200w" sizes="(min-width:900px) 560px, 92vw" alt="Photo-style picture: a tan dog in work gloves latches a wooden backyard gate and looks back over its shoulder at the camera" width="1200" height="900" loading="lazy"><figcaption><span class="tag">H3</span> <strong>Gate check, close.</strong> Latching the gate on the way out.</figcaption></figure>
 </div>
 </section>
 
-<section class="dir" id="b">
-<h2>B. Ink &amp; print</h2>
-<p class="why">Wobbly navy ink lines over slightly offset colour, with paper grain, like a local print-shop poster. The most handmade and local-feeling. Busier on a phone, and it ships as an image file rather than a vector.</p>
-<div class="row">
-<figure class="hero"><img src="/ddd-preview/assets/art-samples/ddd-b-ink-hero-lawn-640.webp" srcset="/ddd-preview/assets/art-samples/ddd-b-ink-hero-lawn-640.webp 640w, /ddd-preview/assets/art-samples/ddd-b-ink-hero-lawn-1200.webp 1200w" sizes="(min-width:900px) 560px, 92vw" alt="Style B: the dog lying content on a striped lawn, drawn in navy ink" width="1200" height="900"><figcaption>Home hero</figcaption></figure>
-<div class="cards"><figure class="c160"><img src="/ddd-preview/assets/art-samples/ddd-b-ink-card-your-yard-480.webp" alt="Style B: the dog sitting in front of a house, small" width="160" height="160"><figcaption>Card, 160 px</figcaption></figure><figure class="c320"><img src="/ddd-preview/assets/art-samples/ddd-b-ink-card-your-yard-480.webp" srcset="/ddd-preview/assets/art-samples/ddd-b-ink-card-your-yard-480.webp 480w, /ddd-preview/assets/art-samples/ddd-b-ink-card-your-yard-960.webp 960w" sizes="320px" alt="Style B: the dog sitting in front of a house" width="320" height="320"><figcaption>Card, 320 px</figcaption></figure></div>
+<section class="dir" id="card">
+<h2>"Your yard" service card</h2>
+<p class="why">Each shown at 160&nbsp;px and 320&nbsp;px, so you can see how it reads small on a phone.</p>
+<div class="card-set">
+<div id="c1"><h3><span class="tag">C1</span> Scooping</h3><div class="cards"><figure class="c160"><img src="/ddd-preview/assets/art-samples/ddd-photo-card-1-working-480.webp" alt="Photo-style picture, small: a tan dog rakes a backyard lawn with a scooper" width="160" height="160" loading="lazy"><figcaption>160 px</figcaption></figure><figure class="c320"><img src="/ddd-preview/assets/art-samples/ddd-photo-card-1-working-480.webp" srcset="/ddd-preview/assets/art-samples/ddd-photo-card-1-working-480.webp 480w, /ddd-preview/assets/art-samples/ddd-photo-card-1-working-960.webp 960w" sizes="320px" alt="Photo-style picture: a tan dog in a navy work shirt and gloves rakes a fenced backyard lawn with a long-handled scooper, a grey bucket beside it" width="320" height="320" loading="lazy"><figcaption>320 px</figcaption></figure></div></div>
+<div id="c2"><h3><span class="tag">C2</span> Porch nap</h3><div class="cards"><figure class="c160"><img src="/ddd-preview/assets/art-samples/ddd-photo-card-2-porch-nap-480.webp" alt="Photo-style picture, small: a tan dog naps on a back porch" width="160" height="160" loading="lazy"><figcaption>160 px</figcaption></figure><figure class="c320"><img src="/ddd-preview/assets/art-samples/ddd-photo-card-2-porch-nap-480.webp" srcset="/ddd-preview/assets/art-samples/ddd-photo-card-2-porch-nap-480.webp 480w, /ddd-preview/assets/art-samples/ddd-photo-card-2-porch-nap-960.webp 960w" sizes="320px" alt="Photo-style picture: a tan dog in a navy work shirt naps on a wooden back porch, work gloves beside it, a scooper and grey bucket by the railing, a clean lawn in front" width="320" height="320" loading="lazy"><figcaption>320 px</figcaption></figure></div></div>
+<div id="c3"><h3><span class="tag">C3</span> Visit note</h3><div class="cards"><figure class="c160"><img src="/ddd-preview/assets/art-samples/ddd-photo-card-3-visit-note-480.webp" alt="Photo-style picture, small: a tan dog writes on a clipboard at a gate" width="160" height="160" loading="lazy"><figcaption>160 px</figcaption></figure><figure class="c320"><img src="/ddd-preview/assets/art-samples/ddd-photo-card-3-visit-note-480.webp" srcset="/ddd-preview/assets/art-samples/ddd-photo-card-3-visit-note-480.webp 480w, /ddd-preview/assets/art-samples/ddd-photo-card-3-visit-note-960.webp 960w" sizes="320px" alt="Photo-style picture: a tan dog in a navy work shirt stands at a chain-link gate writing a visit note on a clipboard, tongue out, a grey bucket at its feet" width="320" height="320" loading="lazy"><figcaption>320 px</figcaption></figure></div></div>
 </div>
 </section>
 
-<section class="dir" id="c">
-<h2>C. Sticker badge <span class="pick">Marlowe's pick</span></h2>
-<p class="why">Thick navy outlines, and the dog has a white die-cut sticker border on a royal-blue sky with sun rays. Reads best at small sizes, leans hardest into the brand blue and the "They poop, we scoop" fun, and the sticker dog can double as a mascot for the truck, yard signs and social posts.</p>
-<div class="row">
-<figure class="hero"><img src="/ddd-preview/assets/art-samples/ddd-c-sticker-hero-lawn.svg" alt="Style C: the sticker-bordered dog lying content on a striped lawn under a blue sky with sun rays" width="1200" height="900"><figcaption>Home hero</figcaption></figure>
-<div class="cards"><figure class="c160"><img src="/ddd-preview/assets/art-samples/ddd-c-sticker-card-your-yard.svg" alt="Style C: the sticker dog sitting in front of a house, small" width="160" height="160"><figcaption>Card, 160 px</figcaption></figure><figure class="c320"><img src="/ddd-preview/assets/art-samples/ddd-c-sticker-card-your-yard.svg" alt="Style C: the sticker dog sitting in front of a house" width="320" height="320"><figcaption>Card, 320 px</figcaption></figure></div>
-</div>
-</section>
-
-<section class="dir" id="today">
-<h2>For comparison: today's hero</h2>
-<div class="row"><figure class="hero"><img src="/ddd-preview/assets/art/dog-lawn-chair-640.webp" srcset="/ddd-preview/assets/art/dog-lawn-chair-640.webp 640w, /ddd-preview/assets/art/dog-lawn-chair-1200.webp 1200w" sizes="(min-width:900px) 560px, 92vw" alt="Current drawing: a golden retriever lounging in a lawn chair" width="1200" height="900" loading="lazy"><figcaption>Current home hero</figcaption></figure></div>
-</section>
-
-<p class="note">All six samples are original drawings made for this site on Dec 2 2026, cleared for commercial use. Source and licence for each are in CREDITS.md. They're simpler than today's set on purpose (no costumes or props yet); props come back when the full set is redrawn.</p>
+<p class="note">All six samples were made with ChatGPT image generation (OpenAI) on Dec 2 2026 for this site, cleared for commercial use. Prompts and licence for each are in CREDITS.md. No real people, logos or brand marks appear in them.</p>
 </main>
 </body></html>
