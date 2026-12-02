@@ -131,7 +131,11 @@ Not verified yet:
 
 ### Re-check after the Privacy/Terms change (head after 8a9e4d5a)
 
-PENDING: Rigel's phone-number sweep (schema, footer, /thank-you, every page) and re-check of the new launch-build head. Result to be recorded here.
+**Rigel PASS, no blockers**: https://github.com/Brendan-S20/ddd-preview/issues/1#issuecomment-7356214400 (Dec 2 2026). Head checked: e0c38e44 (`site/` equals 8a9e4d5a).
+- Phone: all 337 `tel:` links are `+17343017232`, every visible number is (734) 301-7232, and the JSON-LD telephone is `+1-734-301-7232`, on both main and launch-build (header, footer, sticky bar, /thank-you, /privacy, /terms, blog, city pages, 404). A 10-digit search found no other number; the only matches were SVG coordinates and a directory listing ID on /in-the-news.
+- Privacy/Terms: each diff is just the warning removal; no "Devin's approval" or "not been reviewed" text is left.
+- Launch build: indexing on (46 pages), sitemap 45 valid URLs, canonicals match, the 30 redirects cover every legacy page. The quote form was not re-rendered (its files are unchanged).
+- Not verified: quote form submit, real devices, Vercel redirects at runtime, the HoundStack form's own phone link (`tel:17343017232`, served by the app).
 
 ## 4. What still needs Devin (Brendan decides whether and how to raise it)
 
