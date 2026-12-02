@@ -2,7 +2,8 @@
 
 Internal file. Not published (only `site/` is). Prepared Dec 2 2026 by Helm. **Nothing here has been launched, merged, sent or changed on the live domain.**
 
-- Launch build checked: branch `launch-build` at **7095939f** (`site/` is unchanged by this commit).
+- Launch build checked: branch `launch-build` at **7095939f**; Rigel's first check covers that commit.
+- Dec 2 2026, 2:16 PM update (Brendan via SIC): Devin approved Privacy and Terms, and the phone number is confirmed. Pixel removed the four warnings in **8a9e4d5a** (`site/privacy.html`, `site/terms.html` and their sitemap lastmod only; no other wording changed). Rigel's re-check of the new head is recorded in section 3.
 - Live baseline read on Dec 2 2026 at about 2:10 PM ET: the `sitemap.xml` and pages on www.detroitdoodisposal.com, the authoritative DNS (IONOS) and WHOIS.
 
 ## 0. Correction to the brief: DNS is at IONOS, not Cloudflare
@@ -69,7 +70,7 @@ The 22 preview-only names (`/about`, `/areas`, `/book`, `/commercial`, `/residen
 ### Steps for Brendan, in order (none done yet)
 
 **A. Before go day (nothing public changes)**
-1. Clear the launch blockers in section 4 (Devin's OK on Privacy and Terms; rebuild with the warnings removed). Then get a new Rigel PASS on that rebuilt head.
+1. Privacy/Terms warnings are cleared (8a9e4d5a). Settle the remaining items in section 4, and get a Rigel PASS on whatever head goes live.
 2. In Vercel, create a project from `Brendan-S20/ddd-preview`:
    - production branch `launch-build`
    - framework "Other", no build command, output directory `site`
@@ -128,20 +129,26 @@ Not verified yet:
 - Only 4 pages were viewed in a browser; the rest were checked by script.
 - Not tested: a quote submission and its delivery to the lead inbox, a real call, and the DNS cutover.
 
+### Re-check after the Privacy/Terms change (head after 8a9e4d5a)
+
+PENDING: Rigel's phone-number sweep (schema, footer, /thank-you, every page) and re-check of the new launch-build head. Result to be recorded here.
+
 ## 4. What still needs Devin (Brendan decides whether and how to raise it)
 
-1. **Privacy and Terms approval.** Four warning lines are left in on purpose (rows 204, 205, 218, 220 in `LAUNCH-BLOCKERS.md`).
-   - `/privacy` is a new page Devin has never seen. `/terms` is the live terms word for word.
-   - Once Devin approves, remove the warnings and the hand-removed sentence on /privacy, then rebuild.
-2. **Phone number.** Confirm 734-301-7232 is the number to publish; it's on every page. Also confirm the email shown inside the HoundStack quote form (devin@detroitdoodisposal.com, from his HoundStack settings).
-3. **DNS access.** The domain and DNS are in an IONOS account, presumably Devin's. Either Devin makes the two record changes in step 7, or he gives Brendan access.
-4. **Where quote requests go.** Today the Webflow forms send leads to Devin through Webflow. After launch, every quote goes into his HoundStack account (the detroit-doo-disposal signup, leads only; public signup is off). Devin needs to know to watch HoundStack for them.
-5. **Things the live site has that the launch build drops:**
+Cleared Dec 2 2026 (Brendan, via SIC): **Privacy and Terms approved by Devin** (warnings removed in 8a9e4d5a, `PENDING_DEVIN_LAUNCH_BLOCKERS` now empty), and **the phone number confirmed**: (734) 301-7232, `tel:+17343017232`, the number on the live site.
+
+Still open:
+1. **Form email.** The HoundStack quote form shows devin@detroitdoodisposal.com (from his HoundStack settings). Confirm it, or leave it as is.
+2. **DNS access.** The domain and DNS are in an IONOS account, presumably Devin's. Either Devin makes the two record changes in step 7, or he gives Brendan access.
+3. **Where quote requests go.** Today the Webflow forms send leads to Devin through Webflow. After launch, every quote goes into his HoundStack account (the detroit-doo-disposal signup, leads only; public signup is off). Devin needs to know to watch HoundStack for them.
+4. **Things the live site has that the launch build drops:**
    - Google Tag Manager `GTM-MFBP65FC`, GA4 `G-CZJFZNVV76` and Microsoft Clarity: his analytics would stop.
    - The Jobber client-hub login link, which existing customers may use.
 
    Keep, add back or drop is Devin's call.
-6. **Go date and Webflow.** Devin agrees to the move, the go date, and keeping Webflow published 14 days for rollback.
+5. **Go date and Webflow.** Devin agrees to the move, the go date, and keeping Webflow published 14 days for rollback.
+
+Not a Devin item, but open before launch: **the drawings.** Brendan wants the cartoon dogs redone. Three style samples are on the preview at `/art-samples` (noindex); once Brendan picks one, the 14 drawings get redrawn on main and launch-build, and Rigel checks the new head.
 
 ## Not done in this job
 
