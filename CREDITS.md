@@ -124,3 +124,21 @@ The other 13 prompts also began with: "Match the exact illustration style of the
 ## Patterns
 
 - The paw-confetti and cloud tiles in `assets/patterns/` are SVGs drawn in code for this site (`scripts/pages_extra.py`), after the old site's patterns.
+
+## Sample art, Dec 2 2026 (style directions; sample page only, not used on the site)
+
+Files: `assets/art-samples/`, shown only on `/art-samples` (noindex, not linked, not in the sitemap).
+
+All six are original vector drawings, hand-coded as SVG on Dec 2 2026 by Marlowe (HoundStack Creative Director, running on Claude Opus 5.5 by Anthropic) through a Python generator script (`gen.py`). No image-generation model, no tracing, no reference image, and no stock, clip-art, font or third-party asset was used. Nothing was made "in the style of" any artist, brand or character. The recurring dog (tan mixed breed, brown ears, brown patch over one eye, royal-blue collar, leaf-green tag) is an original character.
+Licence: original work made for Detroit Doo Disposal, cleared for commercial use, no attribution needed. Anthropic's terms assign rights in model output to the customer.
+
+| File | Direction | Aspect | Scene |
+|---|---|---|---|
+| `ddd-a-flat-hero-lawn.svg` | A, Flat shapes | 4:3, 1200×900 | The dog lying content on a striped, freshly mowed lawn; white picket fence, tree, sun, tennis ball |
+| `ddd-a-flat-card-your-yard.svg` | A, Flat shapes | 1:1, 960×960 | The same dog sitting in front of a house and fence, inside a round badge |
+| `ddd-b-ink-hero-lawn-640.webp`, `-1200.webp` | B, Ink & print | 4:3, 1200×900 | Same as the A hero. Line wobble and paper grain come from SVG feTurbulence/feDisplacementMap filters; rendered to PNG in headless Chrome, then WebP (cwebp q88) |
+| `ddd-b-ink-card-your-yard-480.webp`, `-960.webp` | B, Ink & print | 1:1, 960×960 | Same as the A card; rendered the same way |
+| `ddd-c-sticker-hero-lawn.svg` | C, Sticker badge | 4:3, 1200×900 | Same as the A hero, on a royal-blue sky with sun rays; the dog has a white die-cut sticker border |
+| `ddd-c-sticker-card-your-yard.svg` | C, Sticker badge | 1:1, 960×960 | Same as the A card, with the sticker-bordered dog in a royal-blue badge |
+
+The 14 drawings above are unchanged until a direction is picked.
