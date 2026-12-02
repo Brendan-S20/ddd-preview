@@ -1,0 +1,38 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "site",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "statusCode": 301 },
+    { "source": "/products", "destination": "/", "statusCode": 301 },
+    { "source": "/residential-commercial-form", "destination": "/contact", "statusCode": 301 },
+    { "source": "/commercial-inquiry", "destination": "/contact#property", "statusCode": 301 },
+    { "source": "/start", "destination": "/contact", "statusCode": 301 },
+    { "source": "/404", "destination": "/", "statusCode": 301 },
+
+    { "source": "/about", "destination": "/about-us", "statusCode": 301 },
+    { "source": "/areas", "destination": "/service-areas", "statusCode": 301 },
+    { "source": "/book", "destination": "/contact", "statusCode": 301 },
+    { "source": "/commercial", "destination": "/commercial-services", "statusCode": 301 },
+    { "source": "/residential", "destination": "/residential-services", "statusCode": 301 },
+    { "source": "/mentions", "destination": "/in-the-news", "statusCode": 301 },
+    { "source": "/blog-news-herald-story", "destination": "/blog/news-herald-story", "statusCode": 301 },
+    { "source": "/blog-um-dearborn-story", "destination": "/blog/um-dearborn-story", "statusCode": 301 },
+    { "source": "/blog-what-a-visit-is-like", "destination": "/blog/what-a-visit-is-like", "statusCode": 301 },
+    { "source": "/pooper-scooper-allen-park", "destination": "/pooper-scooper-allen-park-mi", "statusCode": 301 },
+    { "source": "/pooper-scooper-belleville", "destination": "/pooper-scooper-belleville-michigan", "statusCode": 301 },
+    { "source": "/pooper-scooper-brownstown-township", "destination": "/pooper-scooper-brownstown-mi", "statusCode": 301 },
+    { "source": "/pooper-scooper-dearborn-heights", "destination": "/pooper-scooper-dearborn-heights-mi", "statusCode": 301 },
+    { "source": "/pooper-scooper-dearborn", "destination": "/pooper-scooper-dearborn-mi", "statusCode": 301 },
+    { "source": "/pooper-scooper-gibraltar", "destination": "/pooper-scooper-gibraltar-mi", "statusCode": 301 },
+    { "source": "/pooper-scooper-lincoln-park", "destination": "/pooper-scooper-lincoln-park-mi", "statusCode": 301 },
+    { "source": "/pooper-scooper-riverview", "destination": "/pooper-scooper-riverview-mi", "statusCode": 301 },
+    { "source": "/pooper-scooper-southgate", "destination": "/pooper-scooper-southgate-mi", "statusCode": 301 },
+    { "source": "/pooper-scooper-taylor", "destination": "/pooper-scooper-taylor-mi", "statusCode": 301 },
+    { "source": "/pooper-scooper-trenton", "destination": "/pooper-scooper-trenton-mi", "statusCode": 301 },
+    { "source": "/pooper-scooper-woodhaven", "destination": "/pooper-scooper-woodhaven-mi", "statusCode": 301 },
+    { "source": "/pooper-scooper-wyandotte", "destination": "/pooper-scooper-wyandotte-mi", "statusCode": 301 }
+  ]
+}

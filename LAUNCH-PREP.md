@@ -1,0 +1,147 @@
+# Launch prep: detroitdoodisposal.com → launch build
+
+Internal file. Not published (only `site/` is). Prepared Dec 2 2026 by Helm. **Nothing here has been launched, merged, sent or changed on the live domain.**
+
+- Launch build checked: branch `launch-build` at **7095939f** (`site/` is unchanged by this commit).
+- Live baseline read on Dec 2 2026 at about 2:10 PM ET: the `sitemap.xml` and pages on www.detroitdoodisposal.com, the authoritative DNS (IONOS) and WHOIS.
+
+## 0. Correction to the brief: DNS is at IONOS, not Cloudflare
+
+| Record (IONOS, TTL) | Value today | Role |
+|---|---|---|
+| NS | ns1022.ui-dns.com, ns1055.ui-dns.biz, ns1098.ui-dns.org, ns1100.ui-dns.de | IONOS DNS |
+| `detroitdoodisposal.com` A (300) | 198.202.211.1 | Webflow apex; 301s to www |
+| `www` CNAME (300) | cdn.webflow.com | Webflow site |
+| MX (3600) | 10 mx00.ionos.com, 10 mx01.ionos.com | **Devin's email. Do not touch** |
+| TXT (3600) | `v=spf1 include:_spf-us.ionos.com ~all` | **Email SPF. Do not touch** |
+| TXT (3600) | `google-site-verification=i_xSm2a…` | **Search Console. Do not touch** |
+
+The registrar is IONOS SE (created May 2 2025, expires May 2 2027). The `server: cloudflare` / `cf-ray` headers come from Webflow's own CDN. Nobody on our side has a Cloudflare zone for this domain. Changing DNS needs whoever holds the IONOS login, presumably Devin (see section 4).
+
+## 1. Redirect map
+
+The live sitemap lists 25 URLs, and `/index.html` also answers 200. The links inside the live pages add nothing new. `/privacy`, `/blog`, `/pricing` and similar paths 404 on the live site today. The footer's "Privacy Policy" link is `href="#"`.
+
+The launch build keeps every live slug that has content, so 20 URLs stay at the same address and return 200. Five become 301s. Nothing 404s. The coverage was checked by script against `site/` at 7095939f.
+
+| Live URL | New | Status |
+|---|---|---|
+| `/` | `/` | 200 |
+| `/residential-services` | same | 200 |
+| `/commercial-services` | same | 200 |
+| `/about-us` | same | 200 |
+| `/faq` | same | 200 |
+| `/contact` | same (quote form) | 200 |
+| `/service-areas` | same | 200 |
+| `/terms` | same (live terms; Devin's approval pending) | 200 |
+| `/thank-you` | same (noindex, call-only) | 200 |
+| `/pooper-scooper-southgate-mi` | same | 200 |
+| `/pooper-scooper-taylor-mi` | same | 200 |
+| `/pooper-scooper-allen-park-mi` | same | 200 |
+| `/pooper-scooper-wyandotte-mi` | same | 200 |
+| `/pooper-scooper-trenton-mi` | same | 200 |
+| `/pooper-scooper-lincoln-park-mi` | same | 200 |
+| `/pooper-scooper-riverview-mi` | same | 200 |
+| `/pooper-scooper-woodhaven-mi` | same | 200 |
+| `/pooper-scooper-brownstown-mi` | same | 200 |
+| `/pooper-scooper-gibraltar-mi` | same | 200 |
+| `/pooper-scooper-belleville-michigan` | same | 200 |
+| `/pooper-scooper-dearborn-heights-mi` | same | 200 |
+| `/products` ("coming soon") | `/` | **301** |
+| `/residential-commercial-form` | `/contact` | **301** |
+| `/commercial-inquiry` | `/contact#property` | **301** |
+| `/start` | `/contact` | **301** |
+| `/index.html` | `/` | **301** |
+
+These are new indexable pages that don't exist on the live site: `/in-the-news`, `/blog`, the 3 posts under `/blog/`, `/pricing`, `/privacy`, `/downriver`, `/western-wayne-county`, 4 service pages and 12 more city pages (`/pooper-scooper-dearborn-mi`, `-detroit-mi`, `-westland-mi`, …). They are all in `site/sitemap.xml`.
+
+The 22 preview-only names (`/about`, `/areas`, `/book`, `/commercial`, `/residential`, `/mentions`, `/blog-*`, and short city slugs like `/pooper-scooper-taylor`) also get 301s, so the meta-refresh stubs in `site/` are never served.
+
+**Where the 301s live:** in `vercel.json` at the root of this branch (28 rules). It isn't served, because the output directory is `site/`. Vercel applies these redirects before it serves files, so `/products` gets a real 301 even though `site/products.html` exists. `cleanUrls` serves `about-us.html` at `/about-us`. Both it and `trailingSlash: false` answer the `.html` and trailing-slash variants with a **308**, which is permanent and treated like a 301 by Google. That matches what the live site does with `/about-us/` today.
+
+## 2. Hosting plan
+
+**Host: Vercel, on the same account that already serves www.houndstack.com and mypets.services** (both confirmed `server: Vercel` today). Here's why:
+- It gives real 301s from a file in the repo (`vercel.json`), plus clean URLs.
+- DNS can stay at IONOS. Only the apex A record and the `www` CNAME change, so email (MX/SPF) and Search Console verification are untouched.
+- The team already uses this host, so there's no new account and no new bill. Cloudflare Pages was not chosen: the apex would need the nameservers moved to Cloudflare, which means re-creating Devin's email records.
+
+### Steps for Brendan, in order (none done yet)
+
+**A. Before go day (nothing public changes)**
+1. Clear the launch blockers in section 4 (Devin's OK on Privacy and Terms; rebuild with the warnings removed). Then get a new Rigel PASS on that rebuilt head.
+2. In Vercel, create a project from `Brendan-S20/ddd-preview`:
+   - production branch `launch-build`
+   - framework "Other", no build command, output directory `site`
+   - `vercel.json` is picked up from the repo root.
+3. Open the production `*.vercel.app` URL. Check that `/products` returns 301, `/about-us` returns 200, and the quote form loads.
+   - Vercel's `*.vercel.app` URLs carry noindex and the pages' canonicals point to the real domain, so this test copy won't compete in search.
+4. Under Project → Domains, add `www.detroitdoodisposal.com` (primary). Then add `detroitdoodisposal.com` set to **redirect 301 → www**. Vercel will show the exact DNS values it wants; use those if they differ from step 7.
+5. Save screenshots of the current IONOS DNS panel: the rollback values are in section 0.
+6. Leave the Webflow site **published and untouched**. It is the rollback.
+
+**B. Go (about 15 minutes; TTL is already 300 s)**
+
+7. In IONOS DNS, change exactly two records:
+   - `detroitdoodisposal.com` A: `198.202.211.1` → `76.76.21.21` (or the value Vercel shows)
+   - `www` CNAME: `cdn.webflow.com` → `cname.vercel-dns.com` (or the value Vercel shows)
+   - Change nothing else (MX, SPF TXT and google-site-verification TXT stay).
+8. Wait until Vercel shows both domains "Valid Configuration" and the certificate issued (usually a few minutes; expect brief HTTPS errors until then).
+9. Verify:
+   - `curl -I https://www.detroitdoodisposal.com/` shows `server: Vercel`
+   - `/products`, `/start`, `/commercial-inquiry` and `/residential-commercial-form` return 301
+   - `http://` and the apex return 301 to `https://www`
+   - each of the 21 live 200 URLs in section 1 answers 200
+   - `robots.txt` shows `Allow: /`
+   - send one test email to Devin's address to confirm mail still arrives: **only with Devin's OK**, otherwise skip
+10. In Google Search Console (the property verified by the TXT record, whoever owns it), submit `https://www.detroitdoodisposal.com/sitemap.xml`.
+
+**C. Rollback (any time, about 5 to 10 minutes)**
+
+11. In IONOS, put back `detroitdoodisposal.com` A `198.202.211.1` and `www` CNAME `cdn.webflow.com`. Webflow serves again as soon as the change propagates (TTL 300 s).
+12. In Vercel, remove the two domains from the project.
+
+**D. After go**
+
+13. Keep the Webflow site published for 14 days as the rollback. After that, Devin decides whether to cancel the Webflow plan; it's his account and his bill.
+
+## 3. Pre-launch check of launch-build 7095939f (Rigel)
+
+**Status: pending.** Rigel was asked at about 2:15 PM ET Dec 2 2026. The verdict will be added here.
+
+What was asked: indexing on (robots meta + robots.txt), canonical tags on `https://www.detroitdoodisposal.com`, the sitemap, the quote form target (`app.houndstack.com/signup/detroit-doo-disposal?embed=1`, loaded, not submitted), phone links, and the redirect coverage in `vercel.json`.
+
+Helm's own read of the files (repo files only, nothing rendered):
+- `robots.txt` is `Allow: /` plus a Sitemap line.
+- Pages carry `index,follow`. `/thank-you` and the stubs are noindex.
+- The canonicals are on `www.detroitdoodisposal.com`.
+- `sitemap.xml` has 43 URLs.
+- All 337 `tel:` links are `+17343017232`, which matches the live site.
+- 33 forms embed the detroit-doo-disposal signup.
+
+## 4. What still needs Devin (Brendan decides whether and how to raise it)
+
+1. **Privacy and Terms approval.** Four warning lines are left in on purpose (rows 204, 205, 218, 220 in `LAUNCH-BLOCKERS.md`).
+   - `/privacy` is a new page Devin has never seen. `/terms` is the live terms word for word.
+   - Once Devin approves, remove the warnings and the hand-removed sentence on /privacy, then rebuild.
+2. **Phone number.** Confirm 734-301-7232 is the number to publish; it's on every page. Also confirm the email shown inside the HoundStack quote form (devin@detroitdoodisposal.com, from his HoundStack settings).
+3. **DNS access.** The domain and DNS are in an IONOS account, presumably Devin's. Either Devin makes the two record changes in step 7, or he gives Brendan access.
+4. **Where quote requests go.** Today the Webflow forms send leads to Devin through Webflow. After launch, every quote goes into his HoundStack account (the detroit-doo-disposal signup, leads only; public signup is off). Devin needs to know to watch HoundStack for them.
+5. **Things the live site has that the launch build drops:**
+   - Google Tag Manager `GTM-MFBP65FC`, GA4 `G-CZJFZNVV76` and Microsoft Clarity: his analytics would stop.
+   - The Jobber client-hub login link, which existing customers may use.
+
+   Keep, add back or drop is Devin's call.
+6. **Go date and Webflow.** Devin agrees to the move, the go date, and keeping Webflow published 14 days for rollback.
+
+## Not done in this job
+
+- No DNS change.
+- No edit to detroitdoodisposal.com or Webflow.
+- No Vercel project.
+- No merge of launch-build.
+- No form submission.
+- No contact with Devin or Detroit Doo.
+- No change to Detroit Doo in HoundStack.
+- Texting untouched.
+- The preview (main) stays noindex.
