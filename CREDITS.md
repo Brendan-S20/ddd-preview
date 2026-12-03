@@ -1,115 +1,34 @@
 # Credits
 
-Everything visual on this site that isn't Detroit Doo Disposal's own logo or photos is listed here.
+Everything visual on this site that isn't Detroit Doo Disposal's own logo or photos is listed here. All pictures of dogs on this site are AI-made.
 
-## Illustrations
+## Site photos (Dec 3 2026)
 
-All 14 illustrations in `assets/art/` were made with ChatGPT image generation (OpenAI) via Codex on Nov 29 2026 for this site redesign. No stock images are used. Each one is served as WebP at two widths (`-640`/`-1200` for 4:3, `-480`/`-960` for 1:1). AVIF versions were not made.
+All 16 pictures in `assets/art/` (`photo-*`) are AI-made: ChatGPT image generation (OpenAI), run through the Codex CLI 0.167.0 (model gpt-5.6-sol calling its built-in image tool), Dec 2 and Dec 3 2026, for this site. They are not photos of real customers, crew or yards. No stock photo, real person or third-party image was used; the only reference image given to the model was our own round-2 H1 picture, so the tan dog, navy shirt and blue collar stay the same. Brendan OK'd OpenAI image generation for this brand on Nov 29 2026 and picked G1 (home banner), G5 ("Your yard" card) and G2 (weekly plan page) on Dec 3 2026.
+Licence: made for Detroit Doo Disposal and cleared for commercial use, no attribution needed. OpenAI's terms assign rights in output to the user.
 
-Every prompt began with this style string:
+They replace the 14 cartoon drawings made on Nov 29 2026, which were removed from the repo on Dec 3 2026. No picture contains lettering or a business name.
 
-> Flat cartoon illustration in a bold, friendly mascot style: clean dark navy outlines (#0B2545) of even weight, simple cel shading with one soft highlight, rounded shapes, expressive faces with big eyes and a slight grin. Limited palette only: royal blue #0060A0, sky blue #5A9BD8, cloud blue #A8D4F2, leaf green #6CC024, warm orange #E07A2E, cream #FFF8EE, navy #0B2545, plus natural dog fur colors. Plain flat light background #F3F8FD with a soft round sky-blue sunburst behind the main character. No text, no letters, no numbers, no logos, no brand marks, no real people, no humans at all, no dog poop shown. Wholesome and funny, not gross.
+Processing: the seven new scenes were generated straight in golden-hour light with the round-3 style string (below), with the round-2 H1 picture attached as the reference for the dog. Every picture then got the round-2 shared grade (steps 2 and 3 below, identical settings) and was saved as WebP with cwebp (quality 72, method 6; quality 62 where a file would pass 95 KB): 4:3 at 640×480 and 1200×900, 3:2 at 640×427 and 1200×800, 1:1 at 480×480 and 960×960. No other retouching. Files run 18–125 KB.
 
-### dog-lawn-chair
-
-- Files: `assets/art/dog-lawn-chair-*.webp`
-- Aspect: landscape 4:3
-- Made with ChatGPT image generation (OpenAI) via Codex on Nov 29 2026 for this site redesign. Made first, then used as the style reference for the other 13.
-- Prompt (after the style string): A golden retriever lounging in a striped lawn chair on a spotless green backyard lawn, wearing sunglasses and a bathrobe, holding a mug in one paw, feet up, totally relaxed. A wooden fence and an unlatched gate behind. A small long-handled scooper leans against the fence.
-
-The other 13 prompts also began with: "Match the exact illustration style of the attached reference image (outline weight, shading, palette), but do not copy its scene." with dog-lawn-chair attached.
-
-### dog-grill-dad
-
-- Files: `assets/art/dog-grill-dad-*.webp`
-- Aspect: landscape 4:3
-- Made with ChatGPT image generation (OpenAI) via Codex on Nov 29 2026 for this site redesign.
-- Prompt (after the style string): A beagle standing upright at a backyard charcoal grill wearing an orange apron and a chef hat, flipping a burger with a spatula and winking. Behind him on clean grass, a puppy chases a tennis ball. Picnic table with a blue checked cloth.
-
-### doberman-clipboard
-
-- Files: `assets/art/doberman-clipboard-*.webp`
-- Aspect: landscape 4:3
-- Made with ChatGPT image generation (OpenAI) via Codex on Nov 29 2026 for this site redesign.
-- Prompt (after the style string): A Doberman standing upright in a navy business suit, tie and round glasses, holding a clipboard and pen, inspecting a tidy apartment courtyard with a walking path, a bench and a small dog-run fence. Serious face with one raised eyebrow, a little funny.
-
-### dog-magnifier-map
-
-- Files: `assets/art/dog-magnifier-map-*.webp`
-- Aspect: landscape 4:3
-- Made with ChatGPT image generation (OpenAI) via Codex on Nov 29 2026 for this site redesign.
-- Prompt (after the style string): A basset hound in a detective cap holding a large magnifying glass over a big unfolded paper map spread on the grass. The map shows only abstract blue river lines, green blocks and dotted roads, with no words or labels. Small map pins in leaf green.
-
-### frenchie-help-desk
-
-- Files: `assets/art/frenchie-help-desk-*.webp`
-- Aspect: landscape 4:3
-- Made with ChatGPT image generation (OpenAI) via Codex on Nov 29 2026 for this site redesign.
-- Prompt (after the style string): A French bulldog sitting at a small desk wearing a phone headset, one paw raised as if answering a question, friendly confident look. A stack of index cards and a mug on the desk. Speech-bubble shapes float above, empty with no text.
-
-### dog-filling-form
-
-- Files: `assets/art/dog-filling-form-*.webp`
-- Aspect: square 1:1
-- Made with ChatGPT image generation (OpenAI) via Codex on Nov 29 2026 for this site redesign.
-- Prompt (after the style string): A corgi sitting at a kitchen table typing on a laptop with both front paws, tongue out in concentration, a coffee mug beside it. The laptop screen faces away from the viewer.
-
-### dog-gate-unlocked
-
-- Files: `assets/art/dog-gate-unlocked-*.webp`
-- Aspect: square 1:1
-- Made with ChatGPT image generation (OpenAI) via Codex on Nov 29 2026 for this site redesign.
-- Note: the result shows a golden retriever, not a Labrador.
-- Prompt (after the style string): A Labrador standing upright on its hind legs, proudly flipping open a backyard gate latch with one paw and giving a thumbs-up style wave with the other. Wooden fence, green lawn beyond.
-
-### dog-reading-mail
-
-- Files: `assets/art/dog-reading-mail-*.webp`
-- Aspect: square 1:1
-- Made with ChatGPT image generation (OpenAI) via Codex on Nov 29 2026 for this site redesign.
-- Prompt (after the style string): A dachshund in reading glasses sitting in an armchair, holding a smartphone in both paws and looking delighted. A paper wall calendar hangs behind with one square circled in green, and no numbers or words anywhere.
-
-### dog-snow-shovel
-
-- Files: `assets/art/dog-snow-shovel-*.webp`
-- Aspect: landscape 3:2
-- Made with ChatGPT image generation (OpenAI) via Codex on Nov 29 2026 for this site redesign.
-- Prompt (after the style string): A husky in a knit beanie, scarf and work gloves holding a snow shovel in a snowy backyard, looking determined. Snow falling, a clean shoveled path behind it, fence posts with snow caps.
-
-### dog-flashlight-pajamas
-
-- Files: `assets/art/dog-flashlight-pajamas-*.webp`
-- Aspect: landscape 3:2
-- Made with ChatGPT image generation (OpenAI) via Codex on Nov 29 2026 for this site redesign.
-- Prompt (after the style string): A sleepy pug in striped pajamas and slippers standing on back porch steps at night, holding a flashlight that casts a beam across a dark lawn. Porch light glowing, crescent moon, deep navy night sky.
-
-### dog-newspaper-breakfast
-
-- Files: `assets/art/dog-newspaper-breakfast-*.webp`
-- Aspect: landscape 3:2
-- Made with ChatGPT image generation (OpenAI) via Codex on Nov 29 2026 for this site redesign.
-- Prompt (after the style string): A border collie in a cardigan sitting at a breakfast table reading a folded newspaper (blank pages with only grey lines for text), a cup of coffee and toast beside it, looking impressed.
-
-### dog-property-manager
-
-- Files: `assets/art/dog-property-manager-*.webp`
-- Aspect: square 1:1
-- Made with ChatGPT image generation (OpenAI) via Codex on Nov 29 2026 for this site redesign.
-- Prompt (after the style string): A poodle in a blazer and lanyard badge (blank badge) pointing with a pen at a simple site plan pinned to an easel. The plan shows green lawn shapes and a path, with no words.
-
-### dog-neighbor-wave
-
-- Files: `assets/art/dog-neighbor-wave-*.webp`
-- Aspect: square 1:1
-- Made with ChatGPT image generation (OpenAI) via Codex on Nov 29 2026 for this site redesign.
-- Prompt (after the style string): A friendly mixed-breed dog leaning over a backyard fence and waving one paw at the viewer, like a neighbor saying hi. Simple brick ranch house roofline behind.
-
-### dog-dug-hole
-
-- Files: `assets/art/dog-dug-hole-*.webp`
-- Aspect: landscape 3:2
-- Made with ChatGPT image generation (OpenAI) via Codex on Nov 29 2026 for this site redesign.
-- Prompt (after the style string): A terrier sitting in a freshly dug hole in the lawn, dirt on its nose, holding a crumpled paper map upside down, looking confused.
+| Files | Aspect | Where | Source and scene prompt (after the round-3 style string) |
+|---|---|---|---|
+| `assets/art/photo-g1-office-*.webp` | 4:3, 640 and 1200 wide | Home page banner | Round-3 G1, same file as `ddd-photo-graded-g1-office` (prompt in the round-3 table below). |
+| `assets/art/photo-g5-hammock-*.webp` | 4:3, 640 and 1200 wide | Home page "Your yard" card | Round-3 G5, same as `ddd-photo-graded-g5-hammock`. |
+| `assets/art/photo-g2-lawn-chair-*.webp` | 4:3, 640 and 1200 wide | Weekly plan page banner | Round-3 G2, same as `ddd-photo-graded-g2-lawn-chair`. |
+| `assets/art/photo-g3-newspaper-*.webp` | 3:2, 640 and 1200 wide | Blog, about us | Round-3 G3, re-cropped from the original PNG to 3:2 (top kept so the ears stay in frame), then the shared grade. |
+| `assets/art/photo-g4-hard-hat-*.webp` | 1:1, 480 and 960 wide | Commercial and HOA pages | Round-3 G4, same as `ddd-photo-graded-g4-hard-hat`. |
+| `assets/art/photo-g6-video-call-*.webp` | 4:3, 640 and 1200 wide | Pricing, HOA, apartment, FAQ | Round-3 G6, re-cropped from the original PNG to 4:3 (top kept), then the shared grade. |
+| `assets/art/photo-scooping-*.webp` | 4:3, 640 and 1200 wide | Residential services banner | Round-2 H1 with the background-blur edit below (same as the new `ddd-photo-graded-hero-1-scooping`). |
+| `assets/art/photo-tailgate-*.webp` | 4:3, 640 and 1200 wide | Commercial and apartment pages | Round-2 H2, same as `ddd-photo-graded-hero-2-tailgate`. |
+| `assets/art/photo-scooping-card-*.webp` | 1:1, 480 and 960 wide | Home and pricing steps, "What a visit is like" | Round-2 C1, same as `ddd-photo-graded-card-1-working`. |
+| `assets/art/photo-dusk-flashlight-*.webp` | 3:2, 640 and 1200 wide | Home page evening section | New: Scene (landscape 3:2): just after sunset, the last warm golden glow low on the horizon and the back-porch light switched on. The tan dog stands upright on the wooden back-porch steps of a small brick ranch house, wearing its plain navy work t-shirt, soft plaid pajama pants and fuzzy slippers, holding a flashlight whose beam sweeps across a clean green backyard lawn: one last check of the yard before bed, with a sleepy but serious look. Wooden privacy fence and a maple tree softly blurred behind. |
+| `assets/art/photo-snow-shovel-*.webp` | 3:2, 640 and 1200 wide | Winter sections: home, FAQ, one-time, residential | New: Scene (landscape 3:2): winter, not autumn. Low golden late-afternoon sun on fresh snow in a small fenced backyard. The tan dog stands upright wearing a plain navy knit beanie, a plain navy scarf over its plain navy work t-shirt, and work gloves, holding a snow shovel, having just cleared a neat path through the snow from the back door across the yard, looking proud and determined. Snow-capped fence posts and a bare maple tree softly blurred behind. |
+| `assets/art/photo-laptop-quote-*.webp` | 1:1, 480 and 960 wide | Quote forms and booking step | New: Scene (square 1:1): the tan dog sits at a kitchen table wearing its plain navy work t-shirt, typing on an open silver laptop with both front paws, tongue slightly out in concentration, a plain white coffee mug beside it. The laptop screen faces away from the camera. Warm low sun through the kitchen window behind, background softly blurred. The dog's whole head and both ears sit well inside the frame with space above them. Bright, simple composition that still reads at small sizes. |
+| `assets/art/photo-phone-armchair-*.webp` | 1:1, 480 and 960 wide | Steps, thank-you, Western Wayne | New: Scene (square 1:1): the tan dog relaxes in a comfy armchair by a sunny living-room window, wearing its plain navy work t-shirt and a pair of reading glasses, holding a plain smartphone in both paws with the screen facing away from the camera, and looking delighted at it, as if good news just arrived. A plain knit throw over the arm of the chair. The dog's whole head and both ears sit well inside the frame with space above them. Bright, simple composition that still reads at small sizes. |
+| `assets/art/photo-map-truck-*.webp` | 4:3, 640 and 1200 wide | 13 city pages, service areas | New: Scene (landscape 4:3): the tan dog stands upright beside a plain white unmarked pickup truck parked on a quiet tree-lined residential street, wearing its plain navy work t-shirt and work gloves, studying a large unfolded paper road map spread across the truck's hood through a big magnifying glass, very serious. The map shows only abstract blue river lines, green blocks and grey road lines: no words, no labels, no numbers. Modest brick bungalows and maples softly blurred behind. |
+| `assets/art/photo-fence-wave-*.webp` | 1:1, 480 and 960 wide | 24 city pages, Downriver | New: Scene (square 1:1): the tan dog, in its plain navy work t-shirt, rests its front paws on top of a wooden backyard privacy fence and waves one paw at the camera with a big friendly grin, like a neighbor saying hi over the fence. Behind it, the roofline of a small brick ranch house and a maple tree, softly blurred. The dog's whole head and both ears sit well inside the frame with space above them. Bright, simple composition that still reads at small sizes. |
+| `assets/art/photo-dug-hole-*.webp` | 3:2, 640 and 1200 wide | Page not found (404) | New: Scene (landscape 3:2): the tan dog, in its plain navy work t-shirt, sits in a freshly dug hole in an otherwise neat green backyard lawn, a little dirt on its nose and front paws, holding a crumpled paper map upside down and looking at the camera, puzzled. The map shows only abstract lines and shapes, no words or numbers. A garden spade stuck in the small dirt pile beside the hole. Fence and the back of a small house softly blurred behind. |
 
 ## Fonts
 
@@ -125,7 +44,7 @@ The other 13 prompts also began with: "Match the exact illustration style of the
 
 - The paw-confetti and cloud tiles in `assets/patterns/` are SVGs drawn in code for this site (`scripts/pages_extra.py`), after the old site's patterns.
 
-## Sample art, Dec 2 2026 (photo style, round 2: shared light and grade; sample page only, not used on the site)
+## Sample art, Dec 2 2026 (photo style, round 2: shared light and grade; H1, H2 and C1 now also used on the site)
 
 Files: `assets/art-samples/`, shown only on `/art-samples` (noindex, not linked, not in the sitemap). They replace the earlier A/B/C drawing samples, which were removed from the repo the same day after Brendan passed on all three. Round 2 (same day) gives all six one shared photographer's look; the round-1 files were removed except H1 (`ddd-photo-hero-1-scooping-*`), kept as the "before" in the before/after pair.
 
@@ -158,7 +77,7 @@ Every prompt began with this style string:
 | `ddd-photo-graded-card-3-visit-note-480.webp`, `-960.webp` | 1:1, 480 and 960 wide | Scene (square 1:1): the tan dog, standing upright at a backyard gate, using a pen to write on a small blank paper card clipped to a clipboard, tongue slightly out in concentration, a plain grey bucket at its feet, a clean lawn behind. The card shows only faint scribble lines, no readable words. Bright, simple composition that still reads at small sizes. |
 
 
-## Sample art, Dec 3 2026 (photo style, round 3: goofy set G1 to G6; sample page only, not used on the site)
+## Sample art, Dec 3 2026 (photo style, round 3: goofy set G1 to G6; all six now also used on the site)
 
 Files: the six `ddd-photo-graded-g*` sets in `assets/art-samples/`, shown only on `/art-samples` (noindex, not linked, not in the sitemap), after the round-2 six, which are unchanged.
 
@@ -179,4 +98,8 @@ Every prompt began with this style string:
 | `ddd-photo-graded-g5-hammock-640.webp`, `-1200.webp` | 4:3, 640 and 1200 wide | Scene (landscape 4:3): after the job. The tan dog is fast asleep in a rope hammock strung between two backyard maple trees, lying on its back with one paw dangling over the side, wearing its plain navy work t-shirt, work gloves dropped on the grass below next to a plain grey bucket and a long-handled scooper. A freshly cleaned green lawn, a wooden privacy fence and the back of a small house softly blurred behind. Peaceful, funny, low golden-hour sun. |
 | `ddd-photo-graded-g6-video-call-480.webp`, `-960.webp` | 1:1, 480 and 960 wide | Scene (square 1:1): the tan dog sits at a kitchen table on a video call, seen from the side and slightly behind so both the dog and the laptop screen are visible. From the waist up it is dressed for business: white dress shirt, navy suit jacket and royal-blue tie, sitting very upright and professional. Below the table edge it is clearly wearing casual plaid shorts, and its bare back paws rest on the floor next to a pair of fuzzy slippers. The laptop screen shows only a blurred video image of another dog (a black-and-white border collie mix) with no text, icons or interface. Warm low sun through the window, background softly blurred. Bright, simple composition that still reads at small sizes. |
 
-The 14 drawings above are unchanged until a photo is picked.
+Dec 3 2026 fixes to two sample files (same file names, overwritten):
+- `ddd-photo-graded-hero-1-scooping-640.webp`, `-1200.webp` (H1): background was less blurred than the other pictures. The graded H1 was given back to the same model with this edit prompt, then re-encoded (no second grade): "Edit the attached photo; do not make a new scene. keep the exact same composition, camera angle, framing, dog, pose, clothing, rake, bucket, gloves, golden-hour light and colors. Change only the depth of field: the background (fence, house, maple tree and the far lawn) becomes clearly, softly blurred, as with a portrait lens wide open, matching a shallow-depth golden-hour portrait, while the dog, its rake and its bucket stay perfectly sharp. It must still read as a real photograph. No people, no human faces, no human hands. No text, letters, numbers, logos or brand marks anywhere. No dog poop visible."
+- `ddd-photo-graded-card-3-visit-note-480.webp`, `-960.webp` (C3): the ear sat close to the top edge on phones. Same model, this edit prompt, then the shared grade and WebP steps: "Edit the attached photo; do not make a new scene. Zoom the camera out a little so there is clear space above the dog's ears: the top of the dog's ears should sit about 18% of the frame height below the top edge, and the dog stays centred. Extend the existing background naturally (maple leaves, house, fence, chain-link gate, lawn, path). Keep the exact same dog, pose, navy t-shirt, blue collar and green tag, pen, clipboard, bucket, gate, golden-hour light, soft background blur and colors. The clipboard card shows only faint scribble lines, no readable words. It must still read as a real photograph. No people, no human faces, no human hands. No text, letters, numbers, logos or brand marks anywhere. No dog poop visible."
+
+G1 to G6 (G3 and G6 re-cropped), H1 (after the fix), H2 and C1 are now also used on the site; see "Site photos" above.
