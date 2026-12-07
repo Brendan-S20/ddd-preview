@@ -324,3 +324,10 @@ The news story is "Building a business, one scoop at a time", UM-Dearborn News, 
 ### (b) Our own wording
 
 74, 96, 118, 155, 162, 169. Rows 96, 118, 155, 162 and 169 are requests to the customer.
+
+## Dec 7 2026: approved by Brendan (via SIC)
+
+- **Insurance:** approved as "Yes. Detroit Doo Disposal is insured for residential and commercial work." The FAQ uses that sentence, and insurance is off the "still unconfirmed" list.
+- **Satisfaction guarantee** ("make it right", Terms section 5): approved as written.
+
+Both are recorded as sources in the generator's claims gate.

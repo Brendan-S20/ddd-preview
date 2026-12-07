@@ -51,7 +51,7 @@
     var v = param(x);
     if (v && ARMS[x].indexOf(v) > 0 && present(x)) { looked[x] = v; lookup = true; }
   });
-  var live = MEASURE && !bot && !lookup;
+  var live = MEASURE && typeof window.gtag === "function" && !bot && !lookup;
   var asg = live ? assignment() : null;
   var owner = null;
   if (asg) {
