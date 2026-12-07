@@ -1222,3 +1222,4 @@ img.photo{object-fit:cover}
 .offer-flag{font-weight:700;color:var(--navy);margin:0 0 4px}
 .module{border-left:4px solid var(--amber);padding:10px 14px;background:var(--surface);margin-top:10px}
 @media (max-width:719px){.boardwalk-fig svg.art.wide{overflow:hidden}}
+.quote-starter [hidden],.plan-compare [hidden]{display:none !important}

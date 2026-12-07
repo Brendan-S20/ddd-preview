@@ -2,7 +2,7 @@
 
 ## Status (2026-12-07, built by Helm)
 
-- All three tests are built into the site. Measurement is off: `MEASURE = false` in app.js, no GA4 ID anywhere, nothing is stored in the browser, nothing is sent.
+- All three tests are built into the site. Measurement is off: `MEASURE = false` in app.js, no GA4 ID anywhere, the site's own code stores nothing in the browser and sends nothing. The embedded HoundStack quote form does its own tracking (a POST to app.houndstack.com and a Cloudflare cookie); that is outside this site's code.
 - Every visitor sees the control. Non-control arms ship inside `<template>` tags and never render unless asked for by a preview link below.
 - Turning measurement on (GA4) needs Brendan's yes. Until then, sections 3–12 below describe what happens after that yes.
 

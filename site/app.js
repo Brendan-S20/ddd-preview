@@ -24,7 +24,7 @@
   var bot = !!navigator.webdriver || /bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent || "");
   function param(name) {
     var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(location.search);
-    return m ? decodeURIComponent(m[1]) : null;
+    try { return m ? decodeURIComponent(m[1]) : null; } catch (e) { return null; }
   }
   function present(exp) { return !!q('[data-exp="' + exp + '"]'); }
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
@@ -150,7 +150,11 @@
         show('[data-upsell="up_reset"]', resetOn);
         var rb = q('[data-up-btn="up_reset"]', starter);
         if (rb) rb.textContent = v === "one_time" ? "Add a schedule after the cleanup" : "Start with a one-time cleanup";
-        if (!resetOn) extra.reset = "";
+        var mode = v === "one_time" ? "once" : "recurring";
+        if (!resetOn || extra.resetMode !== mode) { extra.reset = ""; extra.resetMode = ""; }
+        if (rb) rb.disabled = !!extra.reset;
+        var z = field("zip"), sb = q('[data-up-btn="up_second"]', starter);
+        show('[data-upsell="up_second"]', !!(z && /^\d{5}$/.test(z.value.replace(/\D/g, ""))) && !(sb && sb.disabled));
       } else {
         var si = field("sites"); show('[data-step="second"]', si && si.value === "yes");
       }
@@ -162,8 +166,8 @@
       var b = e.target.closest("[data-up-btn]"); if (!b) return;
       var id = b.getAttribute("data-up-btn"), f = field("frequency");
       if (id === "up_freq" && f && NEXT[f.value]) { setFreq(NEXT[f.value]); f.focus(); }
-      if (id === "up_reset") { extra.reset = f && f.value === "one_time" ? "A regular schedule after the cleanup" : "A one-time cleanup first"; b.disabled = true; render(); }
-      if (id === "up_second") { show('[data-step="second"]', true); var s2 = field("second"); if (s2) s2.focus(); b.disabled = true; }
+      if (id === "up_reset") { var once = f && f.value === "one_time"; extra.reset = once ? "A regular schedule after the cleanup" : "A one-time cleanup first"; extra.resetMode = once ? "once" : "recurring"; b.disabled = true; render(); }
+      if (id === "up_second") { show('[data-step="second"]', true); show('[data-upsell="up_second"]', false); b.disabled = true; var s2 = field("second"); if (s2) s2.focus(); }
     });
     var started = false;
     var first = field("dogs") || field("ptype");
