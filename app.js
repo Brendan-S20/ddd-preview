@@ -113,7 +113,11 @@
     var frame = starter.parentNode.querySelector("iframe"), base = frame ? frame.getAttribute("src") : "";
     var extra = {}, sum = q(".qs-summary", starter), list = q("ul", sum);
     var field = function (n) { return q('[name="' + n + '"]', starter); };
-    var show = function (sel, on) { var n = q(sel, starter); if (n) n.hidden = !on; };
+    // Write only what changed: Safari drops a click whose button text or layout is rewritten between press and release
+    var show = function (sel, on) { var n = q(sel, starter); if (n && n.hidden !== !on) n.hidden = !on; };
+    var setText = function (n, t) { if (n && n.textContent !== t) n.textContent = t; };
+    var setOff = function (n, off) { if (n && n.disabled !== off) n.disabled = off; };
+    var shown = null;
     var setZip = function () {
       var z = field("zip"); if (!frame || !z) return;
       var v = z.value.replace(/\D/g, "");
@@ -134,6 +138,9 @@
         if (extra.reset) rows.push(["Also", extra.reset]);
         text("yard", "Yard"); text("zip", "ZIP"); text("second", "Second property");
       }
+      var key = JSON.stringify(rows);
+      if (key === shown) return;
+      shown = key;
       list.innerHTML = "";
       rows.forEach(function (r) { var li = doc.createElement("li"), b = doc.createElement("strong"); b.textContent = r[0] + ": "; li.appendChild(b); li.appendChild(doc.createTextNode(r[1])); list.appendChild(li); });
       sum.hidden = rows.length === 0;
@@ -145,14 +152,14 @@
       if (starter.getAttribute("data-kind") !== "property") {
         var nx = NEXT[v];
         show('[data-upsell="up_freq"]', !!nx);
-        if (nx) { var p = q("[data-up-next]", starter); p.textContent = FREQ[nx] + ": " + FIT[nx]; }
+        if (nx) setText(q("[data-up-next]", starter), FREQ[nx] + ": " + FIT[nx]);
         var resetOn = v === "one_time" || (recurring && starter.getAttribute("data-reset") === "recurring");
         show('[data-upsell="up_reset"]', resetOn);
         var rb = q('[data-up-btn="up_reset"]', starter);
-        if (rb) rb.textContent = v === "one_time" ? "Add a schedule after the cleanup" : "Start with a one-time cleanup";
+        setText(rb, v === "one_time" ? "Add a schedule after the cleanup" : "Start with a one-time cleanup");
         var mode = v === "one_time" ? "once" : "recurring";
         if (!resetOn || extra.resetMode !== mode) { extra.reset = ""; extra.resetMode = ""; }
-        if (rb) rb.disabled = !!extra.reset;
+        setOff(rb, !!extra.reset);
         var z = field("zip"), sb = q('[data-up-btn="up_second"]', starter);
         show('[data-upsell="up_second"]', !!(z && /^\d{5}$/.test(z.value.replace(/\D/g, ""))) && !(sb && sb.disabled));
       } else {
