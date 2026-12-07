@@ -2,9 +2,13 @@
 
 ## Status (2026-12-07, built by Helm)
 
-- All three tests are built into the site. Measurement is off: `MEASURE = false` in app.js, no GA4 ID anywhere, the site's own code stores nothing in the browser and sends nothing. The embedded HoundStack quote form does its own tracking (a POST to app.houndstack.com and a Cloudflare cookie); that is outside this site's code.
+- All three tests are built into the site.
+- **Dec 7 2026 (Brendan, via SIC): GA4 is on in the launch build only.** It uses the existing GA4 property `G-CZJFZNVV76`, the one already on the live detroitdoodisposal.com. GTM `GTM-MFBP65FC` is not used.
+  - Launch build (`launch-build`, `site/`): `MEASURE = true`, gtag.js on every real page, `allow_google_signals: false`, `allow_ad_personalization_signals: false`. No tag at all for Global Privacy Control, Do Not Track, `navigator.webdriver`, or known bot user agents.
+  - Preview (`main`, noindex): `MEASURE = false`, no GA4 ID, no tag, nothing stored, nothing sent.
+- The embedded HoundStack quote form does its own tracking (a POST to app.houndstack.com and a Cloudflare cookie); that is outside this site's code.
 - Every visitor sees the control. Non-control arms ship inside `<template>` tags and never render unless asked for by a preview link below.
-- Turning measurement on (GA4) needs Brendan's yes. Until then, sections 3–12 below describe what happens after that yes.
+- Measurement starts only when the launch build goes live on detroitdoodisposal.com. The first two weeks are the measurement run in section 1, not a result.
 
 ### Preview links for every arm
 
@@ -29,16 +33,23 @@ Preview links render one arm for that page load only. They write nothing and fir
 - Home: the visitor's `home_slot` (exp_hero or exp_plan, 50/50). Home has no plan block, so when `home_slot` is exp_plan, exp_hero owns the view. In practice every home view belongs to exp_hero.
 - Residential pages: exp_plan.
 - Every other page with the quote form: exp_quote.
-- Assignment: one first-party cookie and localStorage key `ddd_exp` (v1, 90 days), written only once measurement is on. Known bots get control and are never counted.
+- Assignment: one first-party cookie and localStorage key `ddd_exp` (v1, 90 days), written only on the launch build. A preview link with `?exp_*=` shows that arm and turns measurement off for that view. Known bots get control and are never counted.
 
 ### Checked
 
-Chromium and WebKit, 390 and 1280 wide, on both branches: every arm renders, no sideways scroll, nothing stored, no Google requests, no form posts. The quote form was never submitted.
+Chromium and WebKit, 390 and 1280 wide, on both branches: every arm renders, no sideways scroll, no form posts. The quote form was never submitted.
+
+Dec 7 2026 tracking proof (`tools/ga_proof.mjs`, with every Google request blocked so nothing reached GA):
+
+- Launch build, ordinary visitor: gtag loads, config `G-CZJFZNVV76` with signals off, one `experiment_impression` per view.
+- Launch build with GPC, DNT or webdriver: no tag and no Google request.
+- Launch build with a forced `?exp_quote=` view: config only, no experiment events.
+- Preview: no tag and no Google request in any case.
 
 ---
 
 
-Plan by Lens. Wired by Helm on 2026-12-07; see Status above. The measurement switch stays off until Brendan turns it on. This document adds no measurement ID and sends nothing.
+Plan by Lens. Wired by Helm on 2026-12-07; see Status above. Measurement is on in the launch build only (Brendan, Dec 7 2026), with the existing ID `G-CZJFZNVV76`.
 
 Written 2026-12-07 by Lens for Maya. Preview checked the same day: https://brendan-s20.github.io/ddd-preview/ (noindex). Three tests only: `exp_hero`, `exp_quote`, `exp_plan`.
 
@@ -315,7 +326,7 @@ This is the only test that can finish inside a few months, and only at the high-
 
 ## 11. Event spec
 
-GA4 recommended events plus the custom events below. These names only. Fire nothing while the preview switch is off: no `gtag`, no measurement ID, no request to `google-analytics.com`, `analytics.google.com`, or any collect host, on `main` and on `launch-build`.
+GA4 recommended events plus the custom events below. These names only. Fire nothing on the preview: no `gtag`, no measurement ID, no request to `google-analytics.com`, `analytics.google.com`, or any collect host, on `main`. Fire them only on `launch-build`.
 
 Every event fired on a test view includes `experiment` and `variant` for the single experiment that owns that view. That is what makes the free-form exploration able to split event-scoped dimensions.
 
@@ -335,7 +346,7 @@ Every event fired on a test view includes `experiment` and `variant` for the sin
 
 Do not submit the real quote form to test this. Do not create a Detroit Doo lead.
 
-QA path, local build only, and only after Brendan has allowed a measurement ID on that local build. Do not deploy that build to the published preview or to `launch-build`.
+QA path: a local copy of the launch build, with Google requests blocked or in GA4 DebugView. Never on the published preview.
 
 1. Open local `contact.html`. Do not click inside the HoundStack iframe. Do not press its submit control.
 2. Follow a same-origin link to `thank-you.html`, or assign `location` to `thank-you.html` from the contact page so `document.referrer` is contact. That navigation does not POST to HoundStack.
@@ -368,11 +379,11 @@ Free GA4 explorations sample once the query is above the product's sampling thre
 
 Filter the decision exploration to the production hostname. Exclude `brendan-s20.github.io`. Exclude known bots if the property has that filter. The preview's noindex banner traffic is not a result.
 
-GA4 stays switched off on the preview until Brendan turns it on: no measurement ID and no network calls, in both `main` and `launch-build`.
+GA4 stays off on the preview (`main`): no measurement ID and no network calls. It is on only in `launch-build`.
 
 ## 13. Needs yes
 
-1. **Brendan turns GA4 on.** That is the measurement ID and the switch. Until that yes, Pixel wires the events behind the switch and sends nothing. Lens does not add an ID.
+1. ~~**Brendan turns GA4 on.**~~ Done Dec 7 2026: on in the launch build only, existing ID `G-CZJFZNVV76`.
 2. **Replace the traffic guesses if a better number exists.** Low week 100 sessions, high week 500 sessions, and the page-view rates in section 4. They are guesses. The two-week measurement run is what retires them.
 
 No offer and no price items. Those sit in the conversion spec.

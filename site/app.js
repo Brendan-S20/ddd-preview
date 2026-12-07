@@ -1,7 +1,7 @@
 // Detroit Doo Disposal site: mobile menu, sticky bar, quote starter and the page tests.
 (function () {
   "use strict";
-  var MEASURE = false;
+  var MEASURE = true;
   var doc = document;
   function q(s, r) { return (r || doc).querySelector(s); }
   function qa(s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); }
@@ -51,7 +51,7 @@
     var v = param(x);
     if (v && ARMS[x].indexOf(v) > 0 && present(x)) { looked[x] = v; lookup = true; }
   });
-  var live = MEASURE && !bot && !lookup;
+  var live = MEASURE && typeof window.gtag === "function" && !bot && !lookup;
   var asg = live ? assignment() : null;
   var owner = null;
   if (asg) {

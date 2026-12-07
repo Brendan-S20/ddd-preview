@@ -6,6 +6,49 @@ Internal file. Not published (only `site/` is). Prepared Dec 2 2026 by Helm. **N
 - Dec 2 2026, 2:16 PM update (Brendan via SIC): Devin approved Privacy and Terms, and the phone number is confirmed. Pixel removed the four warnings in **8a9e4d5a** (`site/privacy.html`, `site/terms.html` and their sitemap lastmod only; no other wording changed). Rigel's re-check of the new head is recorded in section 3.
 - Live baseline read on Dec 2 2026 at about 2:10 PM ET: the `sitemap.xml` and pages on www.detroitdoodisposal.com, the authoritative DNS (IONOS) and WHOIS.
 
+## Dec 7 2026 update (Brendan, via SIC)
+
+### Tracking: GA4 on in the launch build only
+- **Where:** the `<head>` of every real page in `launch-build/site/` (not the redirect stubs). The generator is `scripts/conv.py` (`ga_tag()`, `DDD_MEASURE = INDEXABLE`), and the switch is `MEASURE` in `site/app.js`.
+- **ID:** `G-CZJFZNVV76`, the GA4 property already on the live detroitdoodisposal.com, so his history continues. GTM `GTM-MFBP65FC` and Microsoft Clarity are not added back.
+- **Behavior:**
+  - Google signals and ad personalization are off.
+  - No tag for Global Privacy Control, Do Not Track, automated browsers or known bots.
+  - Events are the A/B plan's `experiment_impression`, `cta_click`, `call_click`, `form_start` and `form_submit`.
+- **Preview (`main`):** no tag and no ID; nothing is measured on the noindex preview.
+- **Proof:** see AB-TEST-PLAN.md, "Checked", Dec 7.
+- **Needs Brendan's OK:** the launch-build `/privacy` now says the site uses Google Analytics. It covers the `ddd_exp` cookie and browser storage for 90 days, signals and ads off, GPC/DNT honored, and links to Google's opt-out. That is new wording on top of the page Devin approved Dec 2. The preview keeps the approved "no analytics" text.
+
+### Insurance and guarantee: approved as written
+- The FAQ answer reads "Yes. Detroit Doo Disposal is insured for residential and commercial work."
+- The Terms section 5 satisfaction guarantee stands as written.
+- Both are recorded in the claims sources. The "needs facts" markers are gone.
+
+### No street address: service-area business
+- **Schema:** `LocalBusiness` with no `address`, phone +1-734-301-7232, and `areaServed` listing Wayne County plus 24 cities. The 7 "call to confirm" towns are unchanged.
+- **Footer:** all 24 city pages are linked.
+- **Google Business Profile checklist for Brendan** (nothing done; it is Devin's profile):
+  1. Business location: **off / "No, I deliver goods and services to my customers"**. The address stays hidden.
+  2. Service areas (Google allows 20): Wayne County, plus Allen Park, Belleville, Brownstown Township, Dearborn, Dearborn Heights, Detroit, Flat Rock, Gibraltar, Grosse Ile, Lincoln Park, Riverview, Rockwood, Romulus, Southgate, Taylor, Trenton, Westland, Woodhaven and Wyandotte. Ecorse, Melvindale, Inkster, Huron Township and Plymouth are covered by "Wayne County".
+  3. Primary category: "Pet waste removal service". Confirm the exact label in Google's picker.
+  4. Phone: (734) 301-7232, the same as the site and schema.
+  5. Website: `https://www.detroitdoodisposal.com/`. Add `?utm_source=google&utm_medium=organic&utm_campaign=gbp` only at cutover, so GA4 separates Business Profile clicks.
+  6. Hours and services: match the site. Add no claim the site doesn't make.
+
+### Booking and payment on the site
+- **How it works:** the quote form on the site is HoundStack's own public form (`app.houndstack.com/signup/detroit-doo-disposal?embed=1`).
+  - HoundStack turns that same form into "start service + pay by card" on its own when `instantStart` is true.
+  - The card is taken by a Stripe PaymentIntent on Detroit Doo's Stripe Connect account (card only).
+  - No site code change is needed. The embed switches by itself.
+- **Today:** `instantStart` is false, so the form takes quote requests only.
+- **What turning it on needs** (Detroit Doo's HoundStack account and Devin's Stripe; none of it done):
+  1. "Accept signups online" turned on for Detroit Doo (`public_signup_enabled`).
+  2. An active HoundStack plan that allows adding clients; the trial ended Nov 23.
+  3. Devin's Stripe Connect account finished, with charges enabled.
+  4. Priced services and zones checked, since the price shown becomes the price charged.
+- **Test-mode proof: not done.** HoundStack has no Stripe test-mode environment today, and its end-to-end tests fake the connected account. A real test-mode run needs Stripe test keys and a test business on a local or staging HoundStack. No payment of any kind was run, and the real quote form was not submitted.
+
+
 ## 0. Correction to the brief: DNS is at IONOS, not Cloudflare
 
 | Record (IONOS, TTL) | Value today | Role |
@@ -146,7 +189,7 @@ Still open:
 2. **DNS access.** The domain and DNS are in an IONOS account, presumably Devin's. Either Devin makes the two record changes in step 7, or he gives Brendan access.
 3. **Where quote requests go.** Today the Webflow forms send leads to Devin through Webflow. After launch, every quote goes into his HoundStack account (the detroit-doo-disposal signup, leads only; public signup is off). Devin needs to know to watch HoundStack for them.
 4. **Things the live site has that the launch build drops:**
-   - Google Tag Manager `GTM-MFBP65FC`, GA4 `G-CZJFZNVV76` and Microsoft Clarity: his analytics would stop.
+   - Google Tag Manager `GTM-MFBP65FC` and Microsoft Clarity. GA4 `G-CZJFZNVV76` is kept: it is in the launch build as of Dec 7.
    - The Jobber client-hub login link, which existing customers may use.
 
    Keep, add back or drop is Devin's call.
