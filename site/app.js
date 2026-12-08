@@ -203,6 +203,22 @@
     });
   }
 
+  // Text consent: the yes or no and when it was given go to the quote form, which keeps them with the request.
+  // Texting is off; nothing here sends a text, and none of this is tracked.
+  qa(".form-card").forEach(function (c) {
+    var box = q('input[name="sms_consent"]', c); if (!box) return;
+    var at = null, text = q(".sms-consent span", c).textContent.replace(/\s+/g, " ").trim();
+    var send = function () {
+      var f = q("iframe", c); if (!f || !f.contentWindow) return;
+      var origin; try { origin = new URL(f.src).origin; } catch (e) { return; }
+      f.contentWindow.postMessage({ type: "houndstack:sms-consent", consent: box.checked, at: at, text: text, page: location.href.split("#")[0] }, origin);
+    };
+    box.addEventListener("change", function () { at = new Date().toISOString(); send(); });
+    c.addEventListener("load", function (e) { if (e.target.tagName === "IFRAME") send(); }, true);
+    window.addEventListener("pageshow", function (e) { if (e.persisted) send(); });
+    send(); // an eager form can finish loading before this script runs
+  });
+
   // Plan cards and table rows set the starter's schedule, or go to the form
   doc.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-freq]");
