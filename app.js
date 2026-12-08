@@ -222,6 +222,20 @@
     send(); // an eager form can finish loading before this script runs
   });
 
+  // The form says how tall it is (the payment step adds about 1000px, the done page is short); its frame follows.
+  // Only a message from that frame's own window and origin counts. The CSS heights stay as the first guess.
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.type !== "houndstack:embed-height") return;
+    qa(".form-card iframe").forEach(function (f) {
+      if (f.contentWindow !== e.source) return;
+      try { if (new URL(f.src).origin !== e.origin) return; } catch (x) { return; }
+      var h = Math.ceil(+d.height); if (!(h >= 300 && h <= 12000)) return;
+      var was = f.getBoundingClientRect().height;
+      f.style.height = h + "px";
+      if (h < was - 400 && f.getBoundingClientRect().top < 0) f.closest(".form-card").scrollIntoView({ block: "start" }); // a short done page: show it, not the footer
+    });
+  });
+
   // Plan cards and table rows set the starter's schedule, or go to the form
   doc.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-freq]");
