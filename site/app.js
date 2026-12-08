@@ -118,11 +118,17 @@
     var setText = function (n, t) { if (n && n.textContent !== t) n.textContent = t; };
     var setOff = function (n, off) { if (n && n.disabled !== off) n.disabled = off; };
     var shown = null;
-    var setZip = function () {
+    // A new ZIP gets a fresh copy of the form frame. Re-pointing the old one added a history entry (Back took two presses),
+    // and raced a lazy load still in flight (the form came up without the ZIP). A new frame adds no entry and stays lazy.
+    var last = base;
+    var setZip = function (force) {
       var z = field("zip"); if (!frame || !z) return;
       var v = z.value.replace(/\D/g, "");
       var want = /^\d{5}$/.test(v) ? base + "&zip=" + v : base;
-      if (frame.getAttribute("src") !== want) frame.setAttribute("src", want);
+      if (want === last && !force) return;
+      last = want;
+      var n = frame.cloneNode(false); n.setAttribute("src", want);
+      frame.parentNode.replaceChild(n, frame); frame = n;
     };
     var render = function () {
       var rows = [], text = function (n, label) { var f = field(n); if (f && f.value.trim()) rows.push([label, f.value.trim()]); };
@@ -189,6 +195,12 @@
     });
     var pre = starter.getAttribute("data-preset");
     if (pre) setFreq(pre); else update();
+    // Coming back (Back button, restored fields): bring the summary, cards and the form's ZIP in line with what the fields hold
+    window.addEventListener("pageshow", function (e) {
+      var nav = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+      if (!e.persisted && !(nav && nav.type !== "navigate")) return;
+      setTimeout(function () { setZip(true); update(); }, 0);
+    });
   }
 
   // Plan cards and table rows set the starter's schedule, or go to the form
@@ -239,9 +251,11 @@
       if (/^tel:/.test(href)) track("call_click", { location: where(a) });
       else if (a.classList.contains("btn-primary") || /contact|#form/.test(href)) track("cta_click", { location: where(a), label: a.textContent.trim() });
     });
-    qa(".form-card iframe").forEach(function (f) {
+    // On the card, not the frame: the quote starter swaps in a new frame when the ZIP changes
+    qa(".form-card").forEach(function (c) {
       var fired = false, once = function () { if (!fired) { fired = true; track("form_start", {}); } };
-      f.addEventListener("focus", once); f.addEventListener("mouseenter", function () { window.addEventListener("blur", once, { once: true }); });
+      c.addEventListener("focusin", function (e) { if (e.target.tagName === "IFRAME") once(); });
+      c.addEventListener("mouseover", function (e) { if (e.target.tagName === "IFRAME") window.addEventListener("blur", once, { once: true }); });
     });
     if (/\/thank-you(\.html)?$/.test(location.pathname) && /\/contact(\.html)?(\?|#|$)/.test(doc.referrer) && doc.referrer.indexOf(location.origin) === 0) {
       var seen = {};
