@@ -199,7 +199,7 @@
     window.addEventListener("pageshow", function (e) {
       var nav = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
       if (!e.persisted && !(nav && nav.type !== "navigate")) return;
-      setTimeout(function () { setZip(true); update(); }, 0);
+      setTimeout(function () { setZip(!e.persisted); update(); }, 0); // a cached page kept its form, so leave it
     });
   }
 
@@ -207,9 +207,12 @@
   // Texting is off; nothing here sends a text, and none of this is tracked.
   qa(".form-card").forEach(function (c) {
     var box = q('input[name="sms_consent"]', c); if (!box) return;
-    var at = null, text = q(".sms-consent span", c).textContent.replace(/\s+/g, " ").trim();
+    var at = null, label = q(".sms-consent span", c).cloneNode(true);
+    qa("a", label).forEach(function (a) { a.remove(); }); // the wording only, not the Privacy and Terms links
+    var text = label.textContent.replace(/\s+/g, " ").replace(/[\s\u00b7]+$/, "").trim();
     var send = function () {
       var f = q("iframe", c); if (!f || !f.contentWindow) return;
+      try { if (f.contentWindow.location.href === "about:blank") return; } catch (e) {} // not loaded yet; its load event sends
       var origin; try { origin = new URL(f.src).origin; } catch (e) { return; }
       f.contentWindow.postMessage({ type: "houndstack:sms-consent", consent: box.checked, at: at, text: text, page: location.href.split("#")[0] }, origin);
     };
